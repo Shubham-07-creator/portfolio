@@ -128,7 +128,7 @@ export default function CaseStudy() {
 
   return (
     <div className="min-h-screen py-16 sm:py-24">
-      <div className="max-w-[1120px] mx-auto px-6">
+      <div className="page-container">
         {/* Back navigation */}
         <div className="mb-8">
           <Link

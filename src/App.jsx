@@ -85,7 +85,7 @@ export default function App() {
 
         <Suspense fallback={<div className="min-h-screen bg-bg" aria-hidden="true" />}>
           <Routes>
-            <Route path="/" element={<Home onOpenRecruiter={() => setIsRecruiterOpen(true)} />} />
+            <Route path="/" element={<Home />} />
             <Route path="/projects/:slug" element={<CaseStudy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

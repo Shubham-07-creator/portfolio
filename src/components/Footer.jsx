@@ -19,7 +19,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border bg-surface text-muted text-sm pt-14 pb-10 sm:pt-16 sm:pb-12">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+      <div className="page-container">
         {/* Large Editorial CTA Header: "Let's talk." */}
         <div className="pb-14 border-b border-border flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div>
@@ -31,7 +31,7 @@ export default function Footer() {
             </h2>
             <a
               href={`mailto:${identity.email}`}
-              className="inline-flex items-center gap-2 font-mono text-lg sm:text-xl text-accent hover:text-accent-hover underline underline-offset-[3px] transition-colors group"
+              className="inline-flex items-center gap-2 min-h-[44px] font-mono text-lg sm:text-xl text-accent hover:text-accent-hover underline underline-offset-[3px] transition-colors group"
             >
               <span>{identity.email}</span>
               <ArrowUpRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />

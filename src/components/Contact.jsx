@@ -107,7 +107,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-16 md:py-24">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+      <div className="page-container">
         <SectionHeading
           number="07"
           title={contact.heading}

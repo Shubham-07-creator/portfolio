@@ -47,7 +47,7 @@ export default function TechMarquee() {
   return (
     <section className="py-6 border-y border-border bg-surface/50 relative overflow-hidden">
       {reducedMotion ? (
-        <div className="max-w-[1120px] mx-auto px-6 flex flex-wrap gap-3 justify-center">
+        <div className="page-container flex flex-wrap gap-3 justify-center">
           {marquee.map((item, idx) => (
             <div
               key={idx}

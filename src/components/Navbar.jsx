@@ -56,8 +56,8 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
 
       {/* Header: Solid background, z-50 above all content, 1px bottom border */}
       <header className="sticky top-0 z-50 bg-surface border-b border-border shadow-xs w-full max-w-full overflow-hidden select-none">
-        {/* DESKTOP & TABLET SINGLE ROW (>= 720px): Height 64px (h-16), never wrapping */}
-        <div className="hidden min-[720px]:flex items-center justify-between h-16 max-w-[1120px] mx-auto px-4 sm:px-6 w-full max-w-full min-w-0">
+        {/* DESKTOP SINGLE ROW (>= 960px): Height 64px (h-16), never wrapping */}
+        <div className="hidden min-[960px]:flex items-center justify-between h-16 page-container min-w-0">
           {/* 1. Left Brand Block: SK Monogram + "Shubham Kumar" only (no clock, no city) */}
           <a
             href="#hero"
@@ -110,7 +110,7 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
             <button
               type="button"
               onClick={onOpenRecruiter}
-              className="inline-flex items-center gap-1.5 h-9 px-2.5 min-[1100px]:px-3 rounded-lg border border-accent/40 bg-accent/10 hover:bg-accent hover:text-on-accent text-accent font-mono text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex items-center gap-1.5 h-9 px-2.5 min-[1100px]:px-3 rounded-lg border border-accent bg-surface text-accent hover:bg-accent/15 hover:border-accent-hover hover:text-accent-hover font-mono text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               title="Open 30-Second Candidate Brief"
               aria-label="30-Second Recruiter Brief"
             >
@@ -151,10 +151,10 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
           </div>
         </div>
 
-        {/* MOBILE LAYOUT (< 720px): Two rows, never hidden, never overflowing horizontally */}
-        <div className="flex min-[720px]:hidden flex-col w-full max-w-full min-w-0">
+        {/* MOBILE & TABLET PORTRAIT LAYOUT (< 960px): Two rows, never crowding, never overflowing horizontally */}
+        <div className="flex min-[960px]:hidden flex-col w-full min-w-0">
           {/* Row 1: Brand block and Right controls (Toggle + Resume) */}
-          <div className="flex items-center justify-between h-14 px-3 sm:px-4 w-full max-w-full min-w-0">
+          <div className="flex items-center justify-between h-14 page-container min-w-0">
             <a
               href="#hero"
               className="inline-flex items-center gap-2 h-14 py-2 shrink-0 overflow-visible whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md group"
@@ -190,43 +190,45 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
             </div>
           </div>
 
-          {/* Row 2: Horizontally scrollable row of nav links, never hidden */}
-          <nav
-            aria-label="Mobile Navigation"
-            className="flex items-center gap-3 overflow-x-auto no-scrollbar px-3 sm:px-4 h-10 border-t border-border/40 whitespace-nowrap select-none w-full max-w-full min-w-0"
-          >
-            <button
-              type="button"
-              onClick={onOpenRecruiter}
-              className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-accent/15 border border-accent/40 text-accent text-xs font-mono font-semibold whitespace-nowrap shrink-0 transition-colors"
+          {/* Row 2: Horizontally scrollable row of nav links inside shared container, full-bleed divider */}
+          <div className="border-t border-border/40 w-full">
+            <nav
+              aria-label="Mobile Navigation"
+              className="flex items-center gap-3 overflow-x-auto no-scrollbar page-container h-10 whitespace-nowrap select-none min-w-0"
             >
-              <Zap className="w-3 h-3" />
-              <span>30s Brief</span>
-            </button>
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-1 text-xs font-sans font-medium whitespace-nowrap transition-colors rounded-sm shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                    isActive
-                      ? 'text-accent font-semibold'
-                      : 'text-muted hover:text-text'
-                  }`}
-                >
-                  {link.name}
-                  {isActive && (
-                    <span
-                      className="absolute -bottom-0.5 left-0 right-0 h-[2px] bg-accent rounded-full pointer-events-none"
-                      aria-hidden="true"
-                    />
-                  )}
-                </a>
-              );
-            })}
-          </nav>
+              <button
+                type="button"
+                onClick={onOpenRecruiter}
+                className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-accent/15 border border-accent/40 text-accent text-xs font-mono font-semibold whitespace-nowrap shrink-0 transition-colors"
+              >
+                <Zap className="w-3 h-3" />
+                <span>30s Brief</span>
+              </button>
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative py-1 text-xs font-sans font-medium whitespace-nowrap transition-colors rounded-sm shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                      isActive
+                        ? 'text-accent font-semibold'
+                        : 'text-muted hover:text-text'
+                    }`}
+                  >
+                    {link.name}
+                    {isActive && (
+                      <span
+                        className="absolute -bottom-0.5 left-0 right-0 h-[2px] bg-accent rounded-full pointer-events-none"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
         </div>
 
         {/* 2px Scroll Progress Line at very bottom edge of header (accent colour, scaleX, no text, disabled under reduced-motion) */}

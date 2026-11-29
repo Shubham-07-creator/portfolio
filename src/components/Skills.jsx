@@ -126,7 +126,7 @@ export default function Skills() {
 
   return (
     <section id="skills" className="py-16 md:py-24 bg-surface/30 border-y border-border">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+      <div className="page-container">
         <SectionHeading
           number="04"
           title="Skills & technologies"

@@ -9,10 +9,10 @@ import Experience from '../components/Experience';
 import Education from '../components/Education';
 import Contact from '../components/Contact';
 
-export default function Home({ onOpenRecruiter }) {
+export default function Home() {
   return (
     <main id="main-content">
-      <Hero onOpenRecruiter={onOpenRecruiter} />
+      <Hero />
       <TechMarquee />
       <Projects />
       <EngineeringNotes />

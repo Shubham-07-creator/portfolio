@@ -8,7 +8,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="pt-10 pb-16 md:pt-16 md:pb-24">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+      <div className="page-container">
         <SectionHeading
           number="01"
           title="Projects"

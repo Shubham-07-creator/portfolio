@@ -828,7 +828,7 @@ export default function EngineeringNotes() {
 
   return (
     <section id="engineering" className="py-16 md:py-24 bg-surface/30 border-y border-border">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+      <div className="page-container">
         <SectionHeading
           number="02"
           title={engineeringData.heading || 'Engineering notes'}
@@ -879,7 +879,7 @@ export default function EngineeringNotes() {
             role="tabpanel"
             id={`panel-${activeTab.slug}`}
             aria-labelledby={`tab-${activeTab.slug}`}
-            className="space-y-12"
+            className="space-y-12 min-w-0"
           >
             {/* 1. Architecture diagram: inline SVG on a surface card with Request Flow stepper */}
             <div className="rounded-[20px] bg-surface border border-border editorial-card p-6 sm:p-8 relative group">
@@ -927,7 +927,7 @@ export default function EngineeringNotes() {
                     <button
                       type="button"
                       onClick={() => setIsPlayingFlow(!isPlayingFlow)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 hover:bg-surface border border-border-strong hover:border-accent text-xs font-mono text-text hover:text-accent transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-lg bg-surface-2 hover:bg-surface border border-border-strong hover:border-accent text-xs font-mono text-text hover:text-accent transition-colors cursor-pointer"
                       aria-label={isPlayingFlow ? 'Pause request flow' : 'Auto-advance request flow'}
                     >
                       {isPlayingFlow ? (
@@ -949,7 +949,7 @@ export default function EngineeringNotes() {
                         setActiveFlowStep(1);
                         setIsPlayingFlow(false);
                       }}
-                      className="p-1.5 rounded-lg bg-surface-2 hover:bg-surface border border-border-strong hover:border-accent text-muted hover:text-accent transition-colors cursor-pointer"
+                      className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-surface-2 hover:bg-surface border border-border-strong hover:border-accent text-muted hover:text-accent transition-colors cursor-pointer"
                       aria-label="Reset to Step 1"
                       title="Reset to Step 1"
                     >
@@ -970,7 +970,7 @@ export default function EngineeringNotes() {
                           setActiveFlowStep(s.step);
                           setIsPlayingFlow(false);
                         }}
-                        className={`py-2 px-1 sm:px-2 rounded-lg border text-center transition-all cursor-pointer ${
+                        className={`min-h-[44px] py-2 px-1 sm:px-2 rounded-lg border text-center transition-all cursor-pointer ${
                           isCurrent
                             ? 'bg-accent/15 border-accent text-accent font-semibold shadow-sm'
                             : 'bg-surface-2/60 hover:bg-surface-2 border-border-strong hover:border-accent text-muted hover:text-text'
