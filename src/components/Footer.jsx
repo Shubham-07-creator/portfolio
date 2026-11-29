@@ -44,7 +44,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-border bg-surface-2 text-text hover:text-accent hover:border-accent transition-colors"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-border-strong bg-surface-2 text-text hover:text-accent hover:border-accent transition-colors"
             >
               <SiGithub className="w-4 h-4" aria-hidden="true" />
             </a>
@@ -53,7 +53,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-border bg-surface-2 text-text hover:text-accent hover:border-accent transition-colors"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-border-strong bg-surface-2 text-text hover:text-accent hover:border-accent transition-colors"
             >
               <FaLinkedin className="w-4 h-4" aria-hidden="true" />
             </a>
@@ -63,7 +63,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LeetCode profile"
-                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-border bg-surface-2 text-text hover:text-accent hover:border-accent transition-colors font-mono font-bold text-xs"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-border-strong bg-surface-2 text-text hover:text-accent hover:border-accent transition-colors font-mono font-bold text-xs"
               >
                 LC
               </a>

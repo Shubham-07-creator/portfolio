@@ -25,12 +25,12 @@ export function useTheme() {
     if (theme === 'light') {
       root.setAttribute('data-theme', 'light');
       root.classList.remove('dark');
-      if (meta) meta.setAttribute('content', '#F8FAFC');
+      if (meta) meta.setAttribute('content', '#FAF6F4');
     } else {
       root.removeAttribute('data-theme');
       root.setAttribute('data-theme', 'dark');
       root.classList.add('dark');
-      if (meta) meta.setAttribute('content', '#0B1220');
+      if (meta) meta.setAttribute('content', '#140B0F');
     }
 
     try {

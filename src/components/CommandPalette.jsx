@@ -255,7 +255,7 @@ export default function CommandPalette({ isOpen, setIsOpen, theme, toggleTheme, 
               setSelectedIndex(0);
             }}
             placeholder="Type a command or jump to section..."
-            className="w-full bg-transparent text-sm sm:text-base font-sans text-text placeholder:text-muted/60 focus:outline-none"
+            className="w-full bg-transparent text-sm sm:text-base font-sans text-text placeholder:text-muted focus:outline-none"
           />
           <button
             type="button"
@@ -293,7 +293,7 @@ export default function CommandPalette({ isOpen, setIsOpen, theme, toggleTheme, 
                     <span className="truncate font-medium">{action.label}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0 ml-3">
-                    <span className="text-[10px] font-mono text-muted/70 uppercase">
+                    <span className="text-[10px] font-mono text-muted uppercase">
                       {action.category}
                     </span>
                     {action.shortcut && (

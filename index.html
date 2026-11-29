@@ -34,11 +34,11 @@
     <meta name="twitter:image" content="https://shubham-07-creator.github.io/portfolio/og-image.png" />
 
     <!-- Theme Colors -->
-    <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B1220" id="theme-color-meta" />
+    <meta name="theme-color" content="#140B0F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAF6F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#140B0F" id="theme-color-meta" />
 
-    <!-- Favicon (SVG SK Monogram in Slate Sky, respecting BASE_URL) -->
+    <!-- Favicon (SVG SK Monogram in Burgundy Champagne, respecting BASE_URL) -->
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
 
     <!-- Google Fonts: Instrument Serif (editorial), Inter (body), JetBrains Mono (display=swap) -->
@@ -80,12 +80,12 @@
             document.documentElement.setAttribute('data-theme', 'light');
             document.documentElement.classList.remove('dark');
             var meta = document.getElementById('theme-color-meta');
-            if (meta) meta.setAttribute('content', '#F8FAFC');
+            if (meta) meta.setAttribute('content', '#FAF6F4');
           } else {
             document.documentElement.setAttribute('data-theme', 'dark');
             document.documentElement.classList.add('dark');
             var metaDark = document.getElementById('theme-color-meta');
-            if (metaDark) metaDark.setAttribute('content', '#0B1220');
+            if (metaDark) metaDark.setAttribute('content', '#140B0F');
           }
         } catch (e) {}
       })();

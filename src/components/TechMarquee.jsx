@@ -20,23 +20,23 @@ export default function TechMarquee() {
   const getLogo = (iconName) => {
     switch (iconName) {
       case 'SiReact':
-        return <SiReact className="w-4 h-4 text-[#61DAFB]" aria-hidden="true" />;
+        return <SiReact className="w-4 h-4 text-muted group-hover:text-[#61DAFB] transition-colors" aria-hidden="true" />;
       case 'SiNodedotjs':
-        return <SiNodedotjs className="w-4 h-4 text-[#5FA04E]" aria-hidden="true" />;
+        return <SiNodedotjs className="w-4 h-4 text-muted group-hover:text-[#5FA04E] transition-colors" aria-hidden="true" />;
       case 'SiExpress':
-        return <SiExpress className="w-4 h-4 text-text" aria-hidden="true" />;
+        return <SiExpress className="w-4 h-4 text-muted group-hover:text-text transition-colors" aria-hidden="true" />;
       case 'SiMongodb':
-        return <SiMongodb className="w-4 h-4 text-[#47A248]" aria-hidden="true" />;
+        return <SiMongodb className="w-4 h-4 text-muted group-hover:text-[#47A248] transition-colors" aria-hidden="true" />;
       case 'SiSocketdotio':
-        return <SiSocketdotio className="w-4 h-4 text-text" aria-hidden="true" />;
+        return <SiSocketdotio className="w-4 h-4 text-muted group-hover:text-text transition-colors" aria-hidden="true" />;
       case 'FaJava':
-        return <FaJava className="w-4 h-4 text-[#ED8B00]" aria-hidden="true" />;
+        return <FaJava className="w-4 h-4 text-muted group-hover:text-[#ED8B00] transition-colors" aria-hidden="true" />;
       case 'SiJavascript':
-        return <SiJavascript className="w-4 h-4 text-[#F7DF1E]" aria-hidden="true" />;
+        return <SiJavascript className="w-4 h-4 text-muted group-hover:text-[#F7DF1E] transition-colors" aria-hidden="true" />;
       case 'SiTailwindcss':
-        return <SiTailwindcss className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />;
+        return <SiTailwindcss className="w-4 h-4 text-muted group-hover:text-[#06B6D4] transition-colors" aria-hidden="true" />;
       case 'SiGit':
-        return <SiGit className="w-4 h-4 text-[#F05032]" aria-hidden="true" />;
+        return <SiGit className="w-4 h-4 text-muted group-hover:text-[#F05032] transition-colors" aria-hidden="true" />;
       default:
         return null;
     }
@@ -51,9 +51,9 @@ export default function TechMarquee() {
           {marquee.map((item, idx) => (
             <div
               key={idx}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-2 border border-border text-xs font-mono text-text"
+              className="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-2 border border-border text-xs font-mono text-text hover:border-accent transition-colors"
             >
-              <span className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all text-muted">
+              <span className="transition-colors">
                 {getLogo(item.icon)}
               </span>
               <span>{item.name}</span>
@@ -76,7 +76,7 @@ export default function TechMarquee() {
                 key={idx}
                 className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-2 border border-border text-xs font-mono text-muted hover:text-text hover:border-accent transition-colors shrink-0 cursor-default"
               >
-                <span className="grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all text-muted">
+                <span className="transition-colors">
                   {getLogo(item.icon)}
                 </span>
                 <span className="font-medium text-body group-hover:text-text transition-colors">{item.name}</span>

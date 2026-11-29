@@ -124,9 +124,9 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
               onClick={onOpenCommand}
               aria-label="Open quick actions"
               title="Quick actions, Ctrl K"
-              className="hidden min-[1100px]:inline-flex w-9 h-9 min-w-[36px] min-h-[36px] rounded-lg border border-border bg-surface text-muted hover:text-text hover:border-accent items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="hidden min-[1100px]:inline-flex w-9 h-9 min-w-[36px] min-h-[36px] rounded-lg border border-border-strong bg-surface text-muted hover:text-accent hover:border-accent items-center justify-center transition-colors cursor-pointer shrink-0 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              <Search className="w-4 h-4 text-muted shrink-0" strokeWidth={1.5} />
+              <Search className="w-4 h-4 text-muted group-hover:text-accent transition-colors shrink-0" strokeWidth={1.5} />
             </button>
 
             {/* Theme Toggle (36px square) */}

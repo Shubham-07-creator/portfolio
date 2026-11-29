@@ -927,7 +927,7 @@ export default function EngineeringNotes() {
                     <button
                       type="button"
                       onClick={() => setIsPlayingFlow(!isPlayingFlow)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 hover:bg-surface border border-border text-xs font-mono text-text hover:text-accent transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 hover:bg-surface border border-border-strong hover:border-accent text-xs font-mono text-text hover:text-accent transition-colors cursor-pointer"
                       aria-label={isPlayingFlow ? 'Pause request flow' : 'Auto-advance request flow'}
                     >
                       {isPlayingFlow ? (
@@ -949,7 +949,7 @@ export default function EngineeringNotes() {
                         setActiveFlowStep(1);
                         setIsPlayingFlow(false);
                       }}
-                      className="p-1.5 rounded-lg bg-surface-2 hover:bg-surface border border-border text-muted hover:text-text transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg bg-surface-2 hover:bg-surface border border-border-strong hover:border-accent text-muted hover:text-accent transition-colors cursor-pointer"
                       aria-label="Reset to Step 1"
                       title="Reset to Step 1"
                     >
@@ -973,7 +973,7 @@ export default function EngineeringNotes() {
                         className={`py-2 px-1 sm:px-2 rounded-lg border text-center transition-all cursor-pointer ${
                           isCurrent
                             ? 'bg-accent/15 border-accent text-accent font-semibold shadow-sm'
-                            : 'bg-surface-2/60 hover:bg-surface-2 border-border text-muted hover:text-text'
+                            : 'bg-surface-2/60 hover:bg-surface-2 border-border-strong hover:border-accent text-muted hover:text-text'
                         }`}
                       >
                         <div className="font-mono text-[10px] sm:text-xs">

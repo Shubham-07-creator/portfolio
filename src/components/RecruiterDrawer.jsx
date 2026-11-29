@@ -92,7 +92,7 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="w-9 h-9 rounded-lg border border-border bg-surface text-muted hover:text-text hover:border-accent flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-lg border border-border-strong bg-surface text-muted hover:text-accent hover:border-accent flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close drawer"
               >
                 <X className="w-4 h-4" />
@@ -243,7 +243,7 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
               <div className="flex items-center justify-between pt-2 text-xs font-mono text-muted">
                 <a
                   href={`mailto:${identity.email}?subject=Interview%20Inquiry%20-%20Shubham%20Kumar`}
-                  className="hover:text-accent underline transition-colors"
+                  className="text-accent hover:text-accent-hover underline underline-offset-[3px] transition-colors"
                 >
                   Direct Email: {identity.email}
                 </a>

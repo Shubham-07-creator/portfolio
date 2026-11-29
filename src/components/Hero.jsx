@@ -25,7 +25,7 @@ export default function Hero({ onOpenRecruiter }) {
     { text: '$ node check-availability.js', color: 'text-muted' },
     { text: `✔ Role: ${identity.codeCard.role}`, color: 'text-text' },
     { text: `✔ Stack: ${identity.codeCard.stack.join(', ')}`, color: 'text-text' },
-    { text: `✔ Availability: ${identity.status}`, color: 'text-accent' },
+    { text: `✔ Availability: ${identity.status}`, color: 'text-[var(--code-value)]' },
     { text: `✔ Location: ${identity.location}`, color: 'text-text' },
     { text: `✔ Email: ${identity.email}`, color: 'text-accent' },
   ];
@@ -135,7 +135,7 @@ export default function Hero({ onOpenRecruiter }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border border-border bg-surface text-muted hover:border-accent hover:text-accent transition-colors"
+                  className="w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border border-border-strong bg-surface text-muted hover:border-accent hover:text-accent transition-colors"
                 >
                   <SiGithub className="w-4 h-4" aria-hidden="true" />
                 </a>
@@ -145,7 +145,7 @@ export default function Hero({ onOpenRecruiter }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-border bg-surface text-text hover:border-accent hover:text-accent transition-colors"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-border-strong bg-surface text-text hover:border-accent hover:text-accent transition-colors"
                 >
                   <FaLinkedin className="w-4 h-4" aria-hidden="true" />
                 </a>
@@ -225,7 +225,7 @@ export default function Hero({ onOpenRecruiter }) {
                   <div className="flex flex-col gap-0.5">
                     {codeLines.map((line) => (
                       <div key={line.num} className="flex items-start gap-3">
-                        <span className="text-[11px] font-mono text-muted/50 select-none w-4 text-right shrink-0">
+                        <span className="text-[11px] font-mono text-muted select-none w-4 text-right shrink-0">
                           {line.num}
                         </span>
                         <span className="truncate">{line.text}</span>

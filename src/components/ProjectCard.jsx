@@ -84,55 +84,55 @@ function MetricBox({ value, label, countUp }) {
 function NeutralWireframe() {
   return (
     <div
-      className="w-full h-full p-4 bg-surface/40 flex flex-col justify-between select-none"
+      className="w-full h-full p-4 bg-surface flex flex-col justify-between select-none"
       aria-hidden="true"
     >
-      {/* Skeleton Top Bar */}
-      <div className="flex items-center justify-between pb-3 border-b border-border/60">
-        <div className="h-2 w-20 bg-border-strong/40 rounded-full" />
+      {/* Skeleton Top Bar (--surface-2 and --border only) */}
+      <div className="flex items-center justify-between pb-3 border-b border-border">
+        <div className="h-2.5 w-20 bg-border rounded-full" />
         <div className="flex gap-1.5">
-          <div className="h-1.5 w-6 bg-border-strong/30 rounded-full" />
-          <div className="h-1.5 w-6 bg-border-strong/30 rounded-full" />
+          <div className="h-2 w-6 bg-border rounded-full" />
+          <div className="h-2 w-6 bg-border rounded-full" />
         </div>
       </div>
 
       {/* Main Skeleton Layout: Sidebar + Three Content Rows */}
       <div className="flex gap-3 flex-1 py-3 min-h-0">
         {/* Sidebar */}
-        <div className="w-16 sm:w-20 bg-surface-2/60 border border-border/50 rounded-lg flex flex-col gap-2 p-2 shrink-0">
-          <div className="h-2 w-full bg-border-strong/40 rounded-full" />
-          <div className="h-1.5 w-3/4 bg-border-strong/25 rounded-full" />
-          <div className="h-1.5 w-4/5 bg-border-strong/25 rounded-full" />
-          <div className="mt-auto h-1.5 w-2/3 bg-border-strong/20 rounded-full" />
+        <div className="w-16 sm:w-20 bg-surface-2 border border-border rounded-lg flex flex-col gap-2 p-2 shrink-0">
+          <div className="h-2 w-full bg-border rounded-full" />
+          <div className="h-2 w-3/4 bg-border rounded-full" />
+          <div className="h-2 w-4/5 bg-border rounded-full" />
+          <div className="mt-auto h-2 w-2/3 bg-border rounded-full" />
         </div>
 
         {/* Content Rows */}
         <div className="flex-1 flex flex-col justify-between gap-2 min-h-0">
           {/* Content Row 1 */}
-          <div className="flex-1 rounded-lg bg-surface-2/40 border border-border/40 p-2.5 flex items-center gap-3">
-            <div className="h-2.5 w-10 bg-border-strong/40 rounded-full shrink-0" />
-            <div className="h-1.5 w-24 bg-border-strong/25 rounded-full" />
-            <div className="ml-auto h-2 w-8 bg-border-strong/30 rounded-full" />
+          <div className="flex-1 rounded-lg bg-surface-2 border border-border p-2.5 flex items-center gap-3">
+            <div className="h-2.5 w-10 bg-border rounded-full shrink-0" />
+            <div className="h-2 w-24 bg-border rounded-full" />
+            <div className="ml-auto h-2 w-8 bg-border rounded-full" />
           </div>
           {/* Content Row 2 */}
-          <div className="flex-1 rounded-lg bg-surface-2/40 border border-border/40 p-2.5 flex items-center gap-3">
-            <div className="h-2.5 w-14 bg-border-strong/35 rounded-full shrink-0" />
-            <div className="h-1.5 w-20 bg-border-strong/20 rounded-full" />
-            <div className="ml-auto h-2 w-10 bg-border-strong/25 rounded-full" />
+          <div className="flex-1 rounded-lg bg-surface-2 border border-border p-2.5 flex items-center gap-3">
+            <div className="h-2.5 w-14 bg-border rounded-full shrink-0" />
+            <div className="h-2 w-20 bg-border rounded-full" />
+            <div className="ml-auto h-2 w-10 bg-border rounded-full" />
           </div>
           {/* Content Row 3 */}
-          <div className="flex-1 rounded-lg bg-surface-2/40 border border-border/40 p-2.5 flex items-center gap-3">
-            <div className="h-2.5 w-8 bg-border-strong/40 rounded-full shrink-0" />
-            <div className="h-1.5 w-28 bg-border-strong/20 rounded-full" />
-            <div className="ml-auto h-2 w-6 bg-border-strong/30 rounded-full" />
+          <div className="flex-1 rounded-lg bg-surface-2 border border-border p-2.5 flex items-center gap-3">
+            <div className="h-2.5 w-8 bg-border rounded-full shrink-0" />
+            <div className="h-2 w-28 bg-border rounded-full" />
+            <div className="ml-auto h-2 w-6 bg-border rounded-full" />
           </div>
         </div>
       </div>
 
       {/* Bottom Skeleton Footer */}
-      <div className="pt-2 border-t border-border/60 flex items-center justify-between">
-        <div className="h-1.5 w-16 bg-border-strong/30 rounded-full" />
-        <div className="h-1.5 w-12 bg-border-strong/30 rounded-full" />
+      <div className="pt-2 border-t border-border flex items-center justify-between">
+        <div className="h-2 w-16 bg-border rounded-full" />
+        <div className="h-2 w-12 bg-border rounded-full" />
       </div>
     </div>
   );
@@ -376,7 +376,7 @@ export default function ProjectCard({ project, index }) {
                     <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                     System Data Pipeline
                   </span>
-                  <span className="text-[10px] font-mono text-muted/60">Verified Architecture</span>
+                  <span className="text-[10px] font-mono text-muted">Verified Architecture</span>
                 </div>
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-mono text-muted py-0.5">
                   {dataFlowSteps.map((step, sIdx) => (
@@ -395,7 +395,7 @@ export default function ProjectCard({ project, index }) {
 
             {/* Four Features with Lucide icons */}
             {project.features && project.features.length > 0 && (
-              <ul className="space-y-2.5 mb-5 text-xs sm:text-[13px] text-muted">
+              <ul className="space-y-2.5 mb-5 text-xs sm:text-[13px] text-body">
                 {project.features.map((f, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <span className="mt-0.5 shrink-0">{renderIcon(f.icon)}</span>
@@ -450,7 +450,7 @@ export default function ProjectCard({ project, index }) {
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="mt-3 space-y-2 text-xs sm:text-[13px] text-muted pl-3 border-l-2 border-border overflow-hidden"
+                      className="mt-3 space-y-2 text-xs sm:text-[13px] text-body pl-3 border-l-2 border-border overflow-hidden"
                     >
                       {project.moreDetails.map((detail, dIdx) => (
                         <li key={dIdx} className="leading-relaxed">

@@ -166,7 +166,7 @@ export default function About() {
                   href={identity.leetcodeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-accent hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-accent hover:text-accent-hover underline underline-offset-[3px] transition-colors"
                 >
                   <span>LeetCode</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

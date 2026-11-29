@@ -134,7 +134,11 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-md bg-surface-2 border border-border text-xs font-mono text-text hover:text-accent hover:border-accent transition-colors cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-md border text-xs font-mono transition-colors cursor-pointer ${
+                    copied
+                      ? 'bg-surface border-success text-success'
+                      : 'bg-surface-2 border-border-strong text-text hover:text-accent hover:border-accent'
+                  }`}
                   title="Copy email address"
                   aria-label="Copy email"
                 >
@@ -154,7 +158,7 @@ export default function Contact() {
 
               <a
                 href={`mailto:${identity.email}`}
-                className="text-base sm:text-lg font-mono font-medium text-text hover:text-accent transition-colors break-all inline-flex items-center min-h-[44px]"
+                className="text-base sm:text-lg font-mono font-medium text-accent hover:text-accent-hover underline underline-offset-[3px] transition-colors break-all inline-flex items-center min-h-[44px]"
               >
                 {identity.email}
               </a>
@@ -261,7 +265,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   placeholder="Shubham Kumar"
-                  className="w-full px-4 py-2.5 min-h-[44px] rounded-lg bg-surface-2 border border-border text-text placeholder:text-muted/60 text-sm focus:outline-none focus:border-accent transition-colors font-sans"
+                  className="w-full px-4 py-2.5 min-h-[44px] rounded-lg bg-surface-2 border border-border-strong text-text placeholder:text-muted text-sm focus:outline-none focus:border-accent transition-colors font-sans"
                 />
               </div>
 
@@ -280,7 +284,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   placeholder="name@example.com"
-                  className="w-full px-4 py-2.5 min-h-[44px] rounded-lg bg-surface-2 border border-border text-text placeholder:text-muted/60 text-sm focus:outline-none focus:border-accent transition-colors font-sans"
+                  className="w-full px-4 py-2.5 min-h-[44px] rounded-lg bg-surface-2 border border-border-strong text-text placeholder:text-muted text-sm focus:outline-none focus:border-accent transition-colors font-sans"
                 />
               </div>
 
@@ -299,16 +303,16 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   placeholder="Write your message here..."
-                  className="w-full px-4 py-2.5 rounded-lg bg-surface-2 border border-border text-text placeholder:text-muted/60 text-sm focus:outline-none focus:border-accent transition-colors font-sans resize-y"
+                  className="w-full px-4 py-2.5 rounded-lg bg-surface-2 border border-border-strong text-text placeholder:text-muted text-sm focus:outline-none focus:border-accent transition-colors font-sans resize-y"
                 />
               </div>
 
               {formStatus.message && (
                 <div
-                  className={`p-3 rounded-lg text-sm font-mono ${
+                  className={`p-3 rounded-lg text-sm font-mono bg-surface ${
                     formStatus.type === 'error'
-                      ? 'bg-error/10 border border-error/30 text-error'
-                      : 'bg-success/10 border border-success/30 text-success'
+                      ? 'border border-error text-error'
+                      : 'border border-success text-success'
                   }`}
                 >
                   {formStatus.message}
