@@ -27,14 +27,11 @@ export function useActiveSection(sectionIds = [
 
   useEffect(() => {
     const ids = sectionKey ? sectionKey.split(',').filter(Boolean) : [];
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (elements.length === 0) return;
+    if (ids.length === 0) return;
 
     // Track intersection state of each section
     const visibleSections = new Map();
+    const observedSet = new Set();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -65,7 +62,30 @@ export function useActiveSection(sectionIds = [
       }
     );
 
-    elements.forEach((el) => observer.observe(el));
+    const attachSections = () => {
+      ids.forEach((id) => {
+        if (observedSet.has(id)) return;
+        const el = document.getElementById(id);
+        if (el) {
+          observer.observe(el);
+          observedSet.add(id);
+        }
+      });
+    };
+
+    attachSections();
+
+    // Observe lazy below-the-fold sections mounting after initial Hero paint
+    let mutObserver = null;
+    if (observedSet.size < ids.length && typeof MutationObserver !== 'undefined') {
+      mutObserver = new MutationObserver(() => {
+        attachSections();
+        if (observedSet.size >= ids.length) {
+          mutObserver.disconnect();
+        }
+      });
+      mutObserver.observe(document.body, { childList: true, subtree: true });
+    }
 
     // Fallback scroll listener for top-of-page and bottom-of-page boundary conditions
     const handleScroll = () => {
@@ -85,6 +105,7 @@ export function useActiveSection(sectionIds = [
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
+      if (mutObserver) mutObserver.disconnect();
       observer.disconnect();
       window.removeEventListener('scroll', handleScroll);
     };

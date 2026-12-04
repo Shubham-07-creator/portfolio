@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Mail, MapPin, FileText, ArrowRight, Copy, Check, Terminal, Code2 } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa';
@@ -59,12 +58,7 @@ export default function Hero() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-center w-full">
           {/* Left Column (minmax(0, 1.25fr)) */}
-          <motion.div
-            className="flex flex-col items-start min-w-0 w-full"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.2, 0, 0, 1] }}
-          >
+          <div className="flex flex-col items-start min-w-0 w-full">
             {/* Status Pill */}
             <div className="flex flex-wrap items-center gap-2.5 mb-3 sm:mb-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border text-text shadow-xs">
@@ -146,15 +140,10 @@ export default function Hero() {
                 <span>{identity.location}</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: Code Card sits fully inside its column, stacked below on < 1024px */}
-          <motion.div
-            className="flex justify-center lg:justify-end w-full min-w-0 z-20"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.2, 0, 0, 1] }}
-          >
+          <div className="flex justify-center lg:justify-end w-full min-w-0 z-20">
             <div className="w-full max-w-[470px] editorial-card overflow-hidden relative">
               {/* Corner crosshairs inside card */}
               <span className="absolute top-2 left-2 font-mono text-[10px] text-border/60 select-none pointer-events-none" aria-hidden="true">+</span>
@@ -240,7 +229,7 @@ export default function Hero() {
                 </div>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <span className="absolute -bottom-3 left-[clamp(20px,4vw,40px)] font-mono text-xs text-border select-none pointer-events-none" aria-hidden="true">+</span>

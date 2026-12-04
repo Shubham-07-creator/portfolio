@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import emailjs from '@emailjs/browser';
 import {
   MapPin,
   Check,
@@ -73,6 +72,7 @@ export default function Contact() {
     setFormStatus({ type: '', message: '' });
 
     try {
+      const { default: emailjs } = await import('@emailjs/browser');
       await emailjs.send(
         serviceId,
         templateId,

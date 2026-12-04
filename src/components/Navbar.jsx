@@ -3,7 +3,25 @@ import { FileText, Search, Zap } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { portfolioData } from '../data/portfolio';
 
-export default function Navbar({ activeSection, theme, toggleTheme, onOpenCommand, onOpenRecruiter }) {
+const NAV_LINKS = [
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Engineering', href: '#engineering', id: 'engineering' },
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Skills', href: '#skills', id: 'skills' },
+  { name: 'Experience', href: '#experience', id: 'experience' },
+  { name: 'Education', href: '#education', id: 'education' },
+  { name: 'Contact', href: '#contact', id: 'contact' },
+];
+
+export default function Navbar({
+  activeSection,
+  theme,
+  toggleTheme,
+  onOpenCommand,
+  onOpenRecruiter,
+  onPrefetchCommand,
+  onPrefetchRecruiter,
+}) {
   const { identity } = portfolioData;
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -33,16 +51,6 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const navLinks = [
-    { name: 'Projects', href: '#projects', id: 'projects' },
-    { name: 'Engineering', href: '#engineering', id: 'engineering' },
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'Skills', href: '#skills', id: 'skills' },
-    { name: 'Experience', href: '#experience', id: 'experience' },
-    { name: 'Education', href: '#education', id: 'education' },
-    { name: 'Contact', href: '#contact', id: 'contact' },
-  ];
 
   return (
     <>
@@ -79,7 +87,7 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
             aria-label="Main Navigation"
             className="flex items-center justify-center min-[1100px]:gap-6 gap-4 shrink-0 whitespace-nowrap py-1"
           >
-            {navLinks.map((link) => {
+            {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <a
@@ -110,6 +118,8 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
             <button
               type="button"
               onClick={onOpenRecruiter}
+              onMouseEnter={onPrefetchRecruiter}
+              onFocus={onPrefetchRecruiter}
               className="inline-flex items-center gap-1.5 h-9 px-2.5 min-[1100px]:px-3 rounded-lg border border-accent bg-surface text-accent hover:bg-accent/15 hover:border-accent-hover hover:text-accent-hover font-mono text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               title="Open 30-Second Candidate Brief"
               aria-label="30-Second Recruiter Brief"
@@ -122,6 +132,8 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
             <button
               type="button"
               onClick={onOpenCommand}
+              onMouseEnter={onPrefetchCommand}
+              onFocus={onPrefetchCommand}
               aria-label="Open quick actions"
               title="Quick actions, Ctrl K"
               className="hidden min-[1100px]:inline-flex w-9 h-9 min-w-[36px] min-h-[36px] rounded-lg border border-border-strong bg-surface text-muted hover:text-accent hover:border-accent items-center justify-center transition-colors cursor-pointer shrink-0 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -199,12 +211,14 @@ export default function Navbar({ activeSection, theme, toggleTheme, onOpenComman
               <button
                 type="button"
                 onClick={onOpenRecruiter}
+                onMouseEnter={onPrefetchRecruiter}
+                onFocus={onPrefetchRecruiter}
                 className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-accent/15 border border-accent/40 text-accent text-xs font-mono font-semibold whitespace-nowrap shrink-0 transition-colors"
               >
                 <Zap className="w-3 h-3" />
                 <span>30s Brief</span>
               </button>
-              {navLinks.map((link) => {
+              {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
                   <a

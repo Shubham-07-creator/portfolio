@@ -1,26 +1,25 @@
-import React from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import Hero from '../components/Hero';
 import TechMarquee from '../components/TechMarquee';
-import Projects from '../components/Projects';
-import EngineeringNotes from '../components/EngineeringNotes';
-import About from '../components/About';
-import Skills from '../components/Skills';
-import Experience from '../components/Experience';
-import Education from '../components/Education';
-import Contact from '../components/Contact';
+
+const loadBelowFold = () => import('../components/BelowFoldHome');
+const BelowFoldHome = lazy(loadBelowFold);
 
 export default function Home() {
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      loadBelowFold();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
   return (
     <main id="main-content">
       <Hero />
       <TechMarquee />
-      <Projects />
-      <EngineeringNotes />
-      <About />
-      <Skills />
-      <Experience />
-      <Education />
-      <Contact />
+      <Suspense fallback={<div style={{ minHeight: '60vh' }} aria-hidden="true" />}>
+        <BelowFoldHome />
+      </Suspense>
     </main>
   );
 }
