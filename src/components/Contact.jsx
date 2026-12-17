@@ -6,6 +6,8 @@ import {
   Copy,
   Send,
   ExternalLink,
+  CheckCircle2,
+  AlertCircle,
 } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa';
@@ -97,7 +99,7 @@ export default function Contact() {
       );
       window.location.href = `mailto:${identity.email}?subject=${subject}&body=${body}`;
       setFormStatus({
-        type: 'info',
+        type: 'success',
         message: 'Message ready in your email client.',
       });
     } finally {
@@ -309,13 +311,20 @@ export default function Contact() {
 
               {formStatus.message && (
                 <div
-                  className={`p-3 rounded-lg text-sm font-mono bg-surface ${
+                  role={formStatus.type === 'error' ? 'alert' : 'status'}
+                  aria-live="polite"
+                  className={`flex items-start gap-2.5 p-3 rounded-lg text-sm font-mono bg-surface ${
                     formStatus.type === 'error'
                       ? 'border border-error text-error'
                       : 'border border-success text-success'
                   }`}
                 >
-                  {formStatus.message}
+                  {formStatus.type === 'error' ? (
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-error" strokeWidth={1.5} aria-hidden="true" />
+                  ) : (
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-success" strokeWidth={1.5} aria-hidden="true" />
+                  )}
+                  <span>{formStatus.message}</span>
                 </div>
               )}
 

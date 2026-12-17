@@ -34,11 +34,11 @@
     <meta name="twitter:image" content="https://shubham-07-creator.github.io/portfolio/og-image.png" />
 
     <!-- Theme Colors -->
-    <meta name="theme-color" content="#140B0F" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#FAF6F4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#140B0F" id="theme-color-meta" />
+    <meta name="theme-color" content="#08131F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F9FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08131F" id="theme-color-meta" />
 
-    <!-- Favicon (SVG SK Monogram in Burgundy Champagne, respecting BASE_URL) -->
+    <!-- Favicon (SVG SK Monogram in Navy Teal, respecting BASE_URL) -->
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
 
     <!-- Google Fonts: non-render-blocking async stylesheet with preconnect + display=swap -->
@@ -59,8 +59,8 @@
 
     <!-- Critical background tokens so initial frame renders zero white flash before external CSS -->
     <style>
-      :root{--bg:#140B0F;--surface:#1E1217;--text-heading:#F6EDEE;--text-body:#DCCFD2;--accent:#E3C28B;--on-accent:#140B0F}
-      :root[data-theme="light"]{--bg:#FAF6F4;--surface:#FFFFFF;--text-heading:#2A1119;--text-body:#4A2E36;--accent:#7A1F36;--on-accent:#FFFFFF}
+      :root{--bg:#08131F;--surface:#0F2033;--text-heading:#EEF5FA;--text-body:#CBD9E5;--accent:#2DD4BF;--on-accent:#08131F}
+      :root[data-theme="light"]{--bg:#F5F9FB;--surface:#FFFFFF;--text-heading:#0A1A26;--text-body:#2A4052;--accent:#0F766E;--on-accent:#FFFFFF}
       html,body{background-color:var(--bg);color:var(--text-body);margin:0}
     </style>
 
@@ -95,12 +95,12 @@
             document.documentElement.setAttribute('data-theme', 'light');
             document.documentElement.classList.remove('dark');
             var meta = document.getElementById('theme-color-meta');
-            if (meta) meta.setAttribute('content', '#FAF6F4');
+            if (meta) meta.setAttribute('content', '#F5F9FB');
           } else {
             document.documentElement.setAttribute('data-theme', 'dark');
             document.documentElement.classList.add('dark');
             var metaDark = document.getElementById('theme-color-meta');
-            if (metaDark) metaDark.setAttribute('content', '#140B0F');
+            if (metaDark) metaDark.setAttribute('content', '#08131F');
           }
         } catch (e) {}
       })();

@@ -190,8 +190,8 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  title="Copy snippet"
-                  aria-label="Copy code snippet"
+                  title={copied ? 'Copied!' : 'Copy snippet'}
+                  aria-label={copied ? 'Snippet copied' : 'Copy code snippet'}
                   className="w-9 h-9 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md text-muted hover:text-accent hover:bg-surface-2 transition-colors cursor-pointer"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-success" strokeWidth={1.5} /> : <Copy className="w-3.5 h-3.5 text-muted" strokeWidth={1.5} />}

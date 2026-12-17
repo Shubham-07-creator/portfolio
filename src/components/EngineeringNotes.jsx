@@ -914,7 +914,7 @@ export default function EngineeringNotes() {
               <div className="mt-6 pt-5 border-t border-border">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                   <div className="flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-accent" />
+                    <Activity className="w-4 h-4 text-accent" strokeWidth={1.5} />
                     <span className="font-mono text-xs font-semibold text-text uppercase tracking-wider">
                       How a request flows
                     </span>
@@ -932,12 +932,12 @@ export default function EngineeringNotes() {
                     >
                       {isPlayingFlow ? (
                         <>
-                          <Pause className="w-3.5 h-3.5 text-accent" />
+                          <Pause className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} />
                           <span>Pause</span>
                         </>
                       ) : (
                         <>
-                          <Play className="w-3.5 h-3.5 text-accent" />
+                          <Play className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} />
                           <span>Auto step</span>
                         </>
                       )}
@@ -953,7 +953,7 @@ export default function EngineeringNotes() {
                       aria-label="Reset to Step 1"
                       title="Reset to Step 1"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" />
+                      <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </button>
                   </div>
                 </div>
@@ -972,7 +972,7 @@ export default function EngineeringNotes() {
                         }}
                         className={`min-h-[44px] py-2 px-1 sm:px-2 rounded-lg border text-center transition-all cursor-pointer ${
                           isCurrent
-                            ? 'bg-accent/15 border-accent text-accent font-semibold shadow-sm'
+                            ? 'bg-surface border-accent text-accent font-semibold shadow-sm'
                             : 'bg-surface-2/60 hover:bg-surface-2 border-border-strong hover:border-accent text-muted hover:text-text'
                         }`}
                       >
@@ -1078,6 +1078,7 @@ export default function EngineeringNotes() {
                             className={`w-4 h-4 text-muted shrink-0 transition-transform duration-200 ${
                               isOpen ? 'rotate-180 text-accent' : ''
                             }`}
+                            strokeWidth={1.5}
                           />
                         </button>
 

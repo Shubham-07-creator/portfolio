@@ -1,6 +1,6 @@
 # Shubham Kumar — Developer Portfolio
 
-A responsive developer portfolio for **Shubham Kumar** (Full Stack Developer · MERN + Java) built with Vite, React 19, and Tailwind CSS v4 using the "Burgundy champagne" design token system.
+A responsive developer portfolio for **Shubham Kumar** (Full Stack Developer · MERN + Java) built with Vite, React 19, and Tailwind CSS v4 using the "Navy teal" design token system.
 
 - **Production URL:** [https://shubham-07-creator.github.io/portfolio/](https://shubham-07-creator.github.io/portfolio/)
 - **GitHub:** [https://github.com/Shubham-07-creator](https://github.com/Shubham-07-creator)
@@ -29,24 +29,24 @@ The versions below are defined in [`package.json`](file:///package.json):
 
 ---
 
-## Design System: Burgundy champagne Tokens
+## Design System: Navy teal Tokens
 
-The design uses a warm neutral base palette with a single accent token (champagne in dark mode, burgundy in light mode):
+The design uses cool navy neutral base colors with a single teal accent token (bright teal in dark mode, deep teal in light mode):
 
 - **Dark Theme (Default):**
-  - Background: `--bg: #140B0F`
-  - Surface: `--surface: #1E1217`
-  - Secondary Surface: `--surface-2: #261820`
-  - Border: `--border: #34202A`, Strong UI Border: `--border-strong: #7B636C`
-  - Accent: `--accent: #E3C28B` (`--accent-hover: #EED6A9`, `--on-accent: #140B0F`)
-  - Text: `--text-heading: #F6EDEE`, `--text-body: #DCCFD2`, `--text-muted: #B9A3A8`
+  - Background: `--bg: #08131F`
+  - Surface: `--surface: #0F2033`
+  - Secondary Surface: `--surface-2: #14293F`
+  - Border: `--border: #1A3350`, Strong UI Border: `--border-strong: #547598`
+  - Accent: `--accent: #2DD4BF` (`--accent-hover: #5EEAD4`, `--on-accent: #08131F`)
+  - Text: `--text-heading: #EEF5FA`, `--text-body: #CBD9E5`, `--text-muted: #94ABC0`
 - **Light Theme:**
-  - Background: `--bg: #FAF6F4`
+  - Background: `--bg: #F5F9FB`
   - Surface: `--surface: #FFFFFF`
-  - Secondary Surface: `--surface-2: #F3EBE8`
-  - Border: `--border: #EBDFDC`, Strong UI Border: `--border-strong: #998183`
-  - Accent: `--accent: #7A1F36` (`--accent-hover: #5E1529`, `--on-accent: #FFFFFF`)
-  - Text: `--text-heading: #2A1119`, `--text-body: #4A2E36`, `--text-muted: #6E5258`
+  - Secondary Surface: `--surface-2: #EAF1F5`
+  - Border: `--border: #DCE7EE`, Strong UI Border: `--border-strong: #758B9B`
+  - Accent: `--accent: #0F766E` (`--accent-hover: #115E59`, `--on-accent: #FFFFFF`)
+  - Text: `--text-heading: #0A1A26`, `--text-body: #2A4052`, `--text-muted: #4A6275`
 - **Typography:**
   - Headings: `Instrument Serif`, Georgia, serif
   - Body & UI: `Inter`, system-ui, sans-serif

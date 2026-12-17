@@ -272,7 +272,7 @@ export default function ProjectCard({ project, index }) {
                 <div className="w-2.5 h-2.5 rounded-full bg-border" />
               </div>
               <div className="px-2.5 py-0.5 rounded-md bg-surface-2/60 border border-border/70 text-[11px] font-mono text-muted flex items-center gap-1.5 truncate max-w-[220px]">
-                <Lock className="w-2.5 h-2.5 text-accent shrink-0" />
+                <Lock className="w-2.5 h-2.5 text-accent shrink-0" strokeWidth={1.5} />
                 <span className="truncate">{displayHost}</span>
               </div>
               <div className="w-3 shrink-0" />
@@ -439,6 +439,7 @@ export default function ProjectCard({ project, index }) {
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
                       isDetailsOpen ? 'rotate-180' : ''
                     }`}
+                    strokeWidth={1.5}
                   />
                 </button>
 

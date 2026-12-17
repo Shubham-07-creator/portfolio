@@ -78,8 +78,8 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
                     <h2 className="text-base font-serif font-normal text-text">
                       Candidate Brief
                     </h2>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/15 border border-accent/30 text-accent font-mono text-[10px] font-semibold">
-                      <Zap className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface border border-accent text-accent font-mono text-[10px] font-semibold">
+                      <Zap className="w-3 h-3" strokeWidth={1.5} />
                       30s Brief
                     </span>
                   </div>
@@ -95,7 +95,7 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
                 className="w-9 h-9 rounded-lg border border-border-strong bg-surface text-muted hover:text-accent hover:border-accent flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close drawer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
@@ -127,26 +127,26 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
               {/* 30-Second Brief: 3 Verified Proof Points */}
               <div>
                 <h4 className="text-xs font-mono uppercase tracking-wider text-muted font-semibold mb-3 flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-accent" />
+                  <Sparkles className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} />
                   <span>Verified Engineering Highlights</span>
                 </h4>
                 <div className="space-y-2.5">
                   <div className="p-3.5 rounded-xl bg-surface border border-border flex items-start gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={2} />
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} />
                     <p className="text-xs sm:text-sm text-text leading-relaxed">
                       <strong className="text-text font-semibold">TradeXpert (Live NSE Feed &amp; Order Engine):</strong> Live NSE quotes for 100 stocks plus NIFTY 50 and SENSEX via Yahoo Finance, Socket.IO streaming, hybrid engine (real quotes 9:15 AM to 3:30 PM IST, mean-reverting simulator when closed), and an order engine with Market, Limit (margin locking) and GTT orders.
                     </p>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-surface border border-border flex items-start gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={2} />
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} />
                     <p className="text-xs sm:text-sm text-text leading-relaxed">
                       <strong className="text-text font-semibold">StayHub (Payments &amp; Booking Integrity):</strong> Test-mode Razorpay payments with SHA256 HMAC verification, dynamic GST billing (12%/18%) with 5% platform fee, date-overlap double-booking prevention, and serialized invoice generation.
                     </p>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-surface border border-border flex items-start gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={2} />
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} />
                     <p className="text-xs sm:text-sm text-text leading-relaxed">
                       <strong className="text-text font-semibold">Security &amp; Data Controls:</strong> JWT authentication (7-day expiry), bcrypt (10 salt rounds), Helmet headers, rate limiting on auth (10 requests per 15 minutes), and user-scoped queries against IDOR.
                     </p>
@@ -157,7 +157,7 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
               {/* Verified Systems at a Glance */}
               <div>
                 <h4 className="text-xs font-mono uppercase tracking-wider text-muted font-semibold mb-3 flex items-center gap-2">
-                  <Layers className="w-3.5 h-3.5 text-accent" />
+                  <Layers className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} />
                   <span>Projects</span>
                 </h4>
                 <div className="grid grid-cols-1 gap-3">
@@ -187,7 +187,7 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
                           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-accent text-on-accent text-xs font-mono font-semibold transition-transform hover:scale-[1.02]"
                         >
                           <span>Live App</span>
-                          <ExternalLink className="w-3 h-3" />
+                          <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
                         </a>
                         <a
                           href={proj.githubUrl}
@@ -216,7 +216,7 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
                     download="Shubham_Kumar_Resume.pdf"
                     className="btn-primary w-full text-center py-2.5 text-xs font-mono font-semibold justify-center shadow-sm"
                   >
-                    <FileText className="w-4 h-4" />
+                    <FileText className="w-4 h-4" strokeWidth={1.5} />
                     <span>Resume PDF</span>
                   </a>
                 )}
@@ -228,12 +228,12 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
                 >
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-success" />
+                      <Check className="w-4 h-4 text-success" strokeWidth={1.5} />
                       <span className="text-success">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4" />
+                      <Copy className="w-4 h-4" strokeWidth={1.5} />
                       <span>Copy Email</span>
                     </>
                   )}

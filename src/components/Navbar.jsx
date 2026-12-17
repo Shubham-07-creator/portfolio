@@ -120,11 +120,11 @@ export default function Navbar({
               onClick={onOpenRecruiter}
               onMouseEnter={onPrefetchRecruiter}
               onFocus={onPrefetchRecruiter}
-              className="inline-flex items-center gap-1.5 h-9 px-2.5 min-[1100px]:px-3 rounded-lg border border-accent bg-surface text-accent hover:bg-accent/15 hover:border-accent-hover hover:text-accent-hover font-mono text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex items-center gap-1.5 h-9 px-2.5 min-[1100px]:px-3 rounded-lg border border-accent bg-surface text-accent hover:bg-surface-2 hover:border-accent-hover hover:text-accent-hover font-mono text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               title="Open 30-Second Candidate Brief"
               aria-label="30-Second Recruiter Brief"
             >
-              <Zap className="w-3.5 h-3.5" />
+              <Zap className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>30s Brief</span>
             </button>
 
@@ -213,9 +213,9 @@ export default function Navbar({
                 onClick={onOpenRecruiter}
                 onMouseEnter={onPrefetchRecruiter}
                 onFocus={onPrefetchRecruiter}
-                className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-accent/15 border border-accent/40 text-accent text-xs font-mono font-semibold whitespace-nowrap shrink-0 transition-colors"
+                className="inline-flex items-center gap-1 py-0.5 px-2.5 rounded-full bg-surface border border-accent text-accent hover:bg-surface-2 text-xs font-mono font-semibold whitespace-nowrap shrink-0 transition-colors"
               >
-                <Zap className="w-3 h-3" />
+                <Zap className="w-3 h-3" strokeWidth={1.5} />
                 <span>30s Brief</span>
               </button>
               {NAV_LINKS.map((link) => {
