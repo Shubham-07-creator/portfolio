@@ -659,6 +659,314 @@ function StayHubDiagram({ activeStep = 0 }) {
   );
 }
 
+// Architecture Diagram for LiveLink
+function LiveLinkDiagram({ activeStep = 0 }) {
+  return (
+    <div
+      className="overflow-x-auto pb-4 pt-2 -mx-2 px-2 no-scrollbar"
+      role="img"
+      aria-label="LiveLink architecture diagram: Up to 4 Peer Browsers connect directly via DTLS-SRTP WebRTC mesh for media, while Node.js/Express and Socket.IO coordinate signaling, host controls, Google OAuth, and TURN credentials backed by MongoDB Atlas."
+      tabIndex={0}
+    >
+      <svg
+        viewBox="0 0 940 390"
+        className="w-full min-w-[760px] h-auto font-mono text-xs select-none"
+        style={{ maxHeight: '430px' }}
+      >
+        <defs>
+          <marker
+            id="ll-arrow-accent"
+            viewBox="0 0 10 10"
+            refX="6"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+          <marker
+            id="ll-arrow-muted"
+            viewBox="0 0 10 10"
+            refX="6"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)" />
+          </marker>
+        </defs>
+
+        {/* 1. Peer Browser A (Left Top) */}
+        <g transform="translate(30, 30)">
+          <rect
+            width="220"
+            height="130"
+            rx="12"
+            fill="var(--surface)"
+            stroke={activeStep === 1 || activeStep === 3 || activeStep === 5 ? 'var(--accent)' : 'var(--border)'}
+            strokeWidth={activeStep === 1 || activeStep === 3 || activeStep === 5 ? '2.5' : '1.5'}
+          />
+          <text x="16" y="28" fill="var(--text-heading)" fontWeight="bold" fontSize="13" fontFamily="Instrument Serif, Georgia, serif">
+            Peer Browser Client A
+          </text>
+          <text x="16" y="54" fill="var(--text-body)" fontSize="11" fontFamily="Inter, sans-serif">
+            • React UI &amp; WebRTC RTCPeerConnection
+          </text>
+          <text x="16" y="76" fill={activeStep === 3 ? 'var(--accent)' : 'var(--text-body)'} fontSize="11" fontFamily="Inter, sans-serif">
+            • Perfect Negotiation + ICE Queue {activeStep === 3 ? '●' : ''}
+          </text>
+          <text x="16" y="98" fill={activeStep === 4 ? 'var(--accent)' : 'var(--text-muted)'} fontSize="11" fontFamily="Inter, sans-serif">
+            • Adaptive Bitrate &amp; Watchdog
+          </text>
+          <text x="16" y="118" fill={activeStep === 5 ? 'var(--accent)' : 'var(--text-muted)'} fontSize="10" fontFamily="JetBrains Mono, monospace">
+            DTLS-SRTP P2P Mesh {activeStep === 5 && '[Media Active]'}
+          </text>
+        </g>
+
+        {/* Direct P2P Media Pipe between Peer A and Peer B */}
+        <path
+          d="M 140 160 L 140 230"
+          fill="none"
+          stroke={activeStep === 5 ? 'var(--accent)' : 'var(--text-muted)'}
+          strokeWidth={activeStep === 5 ? '2.5' : '1.5'}
+          strokeDasharray={activeStep === 5 ? 'none' : '5 3'}
+          markerEnd={activeStep === 5 ? 'url(#ll-arrow-accent)' : 'url(#ll-arrow-muted)'}
+          markerStart={activeStep === 5 ? 'url(#ll-arrow-accent)' : 'url(#ll-arrow-muted)'}
+        />
+        <rect x="38" y="184" width="204" height="22" rx="4" fill="var(--surface-2)" stroke={activeStep === 5 ? 'var(--accent)' : 'var(--border)'} strokeWidth="1" />
+        <text x="48" y="199" fill={activeStep === 5 ? 'var(--accent)' : 'var(--text-muted)'} fontSize="9" fontWeight="600">
+          DTLS-SRTP P2P Media (Bypasses Server)
+        </text>
+
+        {/* 2. Peer Browsers B..D (Left Bottom) */}
+        <g transform="translate(30, 230)">
+          <rect
+            width="220"
+            height="125"
+            rx="12"
+            fill="var(--surface)"
+            stroke={activeStep === 3 || activeStep === 5 ? 'var(--accent)' : 'var(--border)'}
+            strokeWidth={activeStep === 3 || activeStep === 5 ? '2.5' : '1.5'}
+          />
+          <text x="16" y="28" fill="var(--text-heading)" fontWeight="bold" fontSize="13" fontFamily="Instrument Serif, Georgia, serif">
+            Peer Clients (Up to 4 Peers)
+          </text>
+          <text x="16" y="56" fill="var(--text-body)" fontSize="11" fontFamily="Inter, sans-serif">
+            • Audio prioritized (`networkPriority: high`)
+          </text>
+          <text x="16" y="78" fill="var(--text-body)" fontSize="11" fontFamily="Inter, sans-serif">
+            • Private 1-on-1 room auto-lock
+          </text>
+          <text x="16" y="102" fill={activeStep === 5 ? 'var(--accent)' : 'var(--text-muted)'} fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+            Direct Encrypted Media {activeStep === 5 && '[Live]'}
+          </text>
+        </g>
+
+        {/* Connectors: Clients <-> Signaling Server */}
+        <path
+          d="M 250 95 L 350 95"
+          fill="none"
+          stroke={activeStep === 1 || activeStep === 2 ? 'var(--accent)' : 'var(--text-muted)'}
+          strokeWidth={activeStep === 1 || activeStep === 2 ? '2.5' : '1.5'}
+          markerEnd={activeStep === 1 || activeStep === 2 ? 'url(#ll-arrow-accent)' : 'url(#ll-arrow-muted)'}
+        />
+        <rect x="260" y="66" width="80" height="20" rx="4" fill="var(--surface-2)" stroke={activeStep === 1 || activeStep === 2 ? 'var(--accent)' : 'var(--border)'} strokeWidth="1" />
+        <text x="266" y="80" fill={activeStep === 1 || activeStep === 2 ? 'var(--accent)' : 'var(--text-muted)'} fontSize="8.5" fontWeight="600">
+          SDP / ICE WSS
+        </text>
+
+        <path
+          d="M 350 285 L 250 285"
+          fill="none"
+          stroke={activeStep === 2 || activeStep === 3 ? 'var(--accent)' : 'var(--text-muted)'}
+          strokeWidth={activeStep === 2 || activeStep === 3 ? '2.5' : '1.5'}
+          strokeDasharray={activeStep === 2 || activeStep === 3 ? 'none' : '4 3'}
+          markerEnd={activeStep === 2 || activeStep === 3 ? 'url(#ll-arrow-accent)' : 'url(#ll-arrow-muted)'}
+        />
+        <rect x="256" y="256" width="88" height="20" rx="4" fill="var(--surface-2)" stroke={activeStep === 2 || activeStep === 3 ? 'var(--accent)' : 'var(--border)'} strokeWidth="1" />
+        <text x="262" y="270" fill={activeStep === 2 || activeStep === 3 ? 'var(--accent)' : 'var(--text-muted)'} fontSize="8.5" fontWeight="600">
+          Relay Signaling
+        </text>
+
+        {/* 3. Node.js / Express + Socket.IO Server (Center Key Node) */}
+        <g transform="translate(355, 25)">
+          <rect
+            width="280"
+            height="335"
+            rx="14"
+            fill="var(--surface-2)"
+            stroke="var(--accent)"
+            strokeWidth="2"
+          />
+          <rect
+            x="0"
+            y="0"
+            width="280"
+            height="38"
+            rx="14"
+            fill="var(--surface)"
+            stroke="var(--accent)"
+            strokeWidth="1"
+          />
+          <text x="18" y="24" fill="var(--text-heading)" fontWeight="bold" fontSize="13" fontFamily="Instrument Serif, Georgia, serif">
+            Node.js &amp; Socket.IO Signaling Server
+          </text>
+
+          {/* Module 1: Auth & Validation */}
+          <g transform="translate(14, 48)">
+            <rect
+              width="252"
+              height="48"
+              rx="8"
+              fill="var(--surface)"
+              stroke={activeStep === 1 ? 'var(--accent)' : 'var(--border)'}
+              strokeWidth={activeStep === 1 ? '2' : '1'}
+            />
+            <text x="12" y="19" fill={activeStep === 1 ? 'var(--accent)' : 'var(--text-heading)'} fontWeight="600" fontSize="10.5">
+              Google ID Auth &amp; Zod {activeStep === 1 && '[Verified]'}
+            </text>
+            <text x="12" y="34" fill="var(--text-muted)" fontSize="9">
+              httpOnly refresh rotation · Rate limit
+            </text>
+          </g>
+
+          {/* Module 2: Signaling Relay */}
+          <g transform="translate(14, 104)">
+            <rect
+              width="252"
+              height="48"
+              rx="8"
+              fill="var(--surface)"
+              stroke={activeStep === 2 ? 'var(--accent)' : 'var(--border)'}
+              strokeWidth={activeStep === 2 ? '2' : '1'}
+            />
+            <text x="12" y="19" fill={activeStep === 2 ? 'var(--accent)' : 'var(--text-heading)'} fontWeight="600" fontSize="10.5">
+              Socket.IO Signaling Relay {activeStep === 2 && '[Active]'}
+            </text>
+            <text x="12" y="34" fill="var(--text-muted)" fontSize="9">
+              SDP offers · ICE relay · 1,000-socket tested
+            </text>
+          </g>
+
+          {/* Module 3: Host Controls & Room State */}
+          <g transform="translate(14, 160)">
+            <rect
+              width="252"
+              height="48"
+              rx="8"
+              fill="var(--surface)"
+              stroke={activeStep === 4 ? 'var(--accent)' : 'var(--border)'}
+              strokeWidth={activeStep === 4 ? '2' : '1'}
+            />
+            <text x="12" y="19" fill={activeStep === 4 ? 'var(--accent)' : 'var(--text-heading)'} fontWeight="600" fontSize="10.5">
+              Server-Validated Host Controls
+            </text>
+            <text x="12" y="34" fill="var(--text-muted)" fontSize="9">
+              Mute all · Waiting room · Room lock
+            </text>
+          </g>
+
+          {/* Module 4: ICE / TURN Credentials */}
+          <g transform="translate(14, 216)">
+            <rect
+              width="252"
+              height="48"
+              rx="8"
+              fill="var(--surface)"
+              stroke={activeStep === 4 ? 'var(--accent)' : 'var(--border)'}
+              strokeWidth={activeStep === 4 ? '2' : '1'}
+            />
+            <text x="12" y="19" fill={activeStep === 4 ? 'var(--accent)' : 'var(--text-heading)'} fontWeight="600" fontSize="10.5">
+              Ephemeral STUN/TURN Service {activeStep === 4 && '[Active]'}
+            </text>
+            <text x="12" y="34" fill="var(--text-muted)" fontSize="9">
+              Short-lived TURN creds · Watchdog fallback
+            </text>
+          </g>
+
+          {/* Module 5: Privacy Invariant */}
+          <g transform="translate(14, 272)">
+            <rect width="252" height="48" rx="8" fill="var(--surface)" stroke="var(--border)" />
+            <text x="12" y="19" fill="var(--text-heading)" fontWeight="600" fontSize="10.5">
+              Zero Media Relay / Storage
+            </text>
+            <text x="12" y="34" fill="var(--text-muted)" fontSize="9">
+              Metadata &amp; room codes only
+            </text>
+          </g>
+        </g>
+
+        {/* Connectors: Express -> Google STUN/TURN & MongoDB */}
+        <path
+          d="M 635 100 L 715 100"
+          fill="none"
+          stroke={activeStep === 4 ? 'var(--accent)' : 'var(--text-muted)'}
+          strokeWidth={activeStep === 4 ? '2.5' : '1.5'}
+          strokeDasharray={activeStep === 4 ? 'none' : '4 3'}
+          markerEnd={activeStep === 4 ? 'url(#ll-arrow-accent)' : 'url(#ll-arrow-muted)'}
+        />
+        <path
+          d="M 635 255 L 715 255"
+          fill="none"
+          stroke={activeStep === 1 ? 'var(--accent)' : 'var(--text-muted)'}
+          strokeWidth={activeStep === 1 ? '2.5' : '1.5'}
+          markerEnd={activeStep === 1 ? 'url(#ll-arrow-accent)' : 'url(#ll-arrow-muted)'}
+        />
+
+        {/* 4. STUN / Metered TURN (Right Top) */}
+        <g transform="translate(720, 45)">
+          <rect
+            width="190"
+            height="110"
+            rx="12"
+            fill="var(--surface)"
+            stroke={activeStep === 4 ? 'var(--accent)' : 'var(--border)'}
+            strokeWidth={activeStep === 4 ? '2.5' : '1.5'}
+          />
+          <text x="16" y="30" fill="var(--text-heading)" fontWeight="bold" fontSize="13" fontFamily="Instrument Serif, Georgia, serif">
+            Google STUN / TURN
+          </text>
+          <text x="16" y="56" fill="var(--text-body)" fontSize="11" fontFamily="Inter, sans-serif">
+            • NAT traversal discovery
+          </text>
+          <text x="16" y="78" fill="var(--text-body)" fontSize="11" fontFamily="Inter, sans-serif">
+            • Metered TURN fallback
+          </text>
+          <text x="16" y="98" fill={activeStep === 4 ? 'var(--accent)' : 'var(--text-muted)'} fontSize="10" fontFamily="JetBrains Mono, monospace">
+            5s ICE restart watchdog
+          </text>
+        </g>
+
+        {/* 5. MongoDB Atlas (Right Bottom) */}
+        <g transform="translate(720, 195)">
+          <rect
+            width="190"
+            height="135"
+            rx="12"
+            fill="var(--surface)"
+            stroke={activeStep === 1 ? 'var(--accent)' : 'var(--border)'}
+            strokeWidth={activeStep === 1 ? '2.5' : '1.5'}
+          />
+          <text x="16" y="30" fill="var(--text-heading)" fontWeight="bold" fontSize="13" fontFamily="Instrument Serif, Georgia, serif">
+            MongoDB Atlas
+          </text>
+          <text x="16" y="58" fill="var(--text-body)" fontSize="11" fontFamily="Inter, sans-serif">
+            • Users &amp; tokenVersion
+          </text>
+          <text x="16" y="82" fill="var(--text-body)" fontSize="11" fontFamily="Inter, sans-serif">
+            • Meeting room codes
+          </text>
+          <text x="16" y="106" fill="var(--text-muted)" fontSize="10" fontFamily="JetBrains Mono, monospace">
+            Zero raw audio/video saved
+          </text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 const PROJECT_REQUEST_FLOWS = {
   tradexpert: {
     steps: [
@@ -691,6 +999,40 @@ const PROJECT_REQUEST_FLOWS = {
         title: 'Socket push',
         component: 'Socket.IO server',
         text: 'Socket.IO pushes the updated state to connected terminals.',
+      },
+    ],
+  },
+  livelink: {
+    steps: [
+      {
+        step: 1,
+        title: 'Google auth & Zod',
+        component: 'Express API (Security layer)',
+        text: 'Verified Google ID token and httpOnly refresh-token cookies validate session entry.',
+      },
+      {
+        step: 2,
+        title: 'Socket.IO signaling',
+        component: 'Signaling server',
+        text: 'Signaling server validates room code membership and relays SDP and ICE events.',
+      },
+      {
+        step: 3,
+        title: 'Perfect Negotiation',
+        component: 'Peer RTCPeerConnection',
+        text: 'Polite and impolite peers resolve SDP offers without glare and flush queued ICE candidates.',
+      },
+      {
+        step: 4,
+        title: 'Adaptive STUN/TURN',
+        component: 'STUN/TURN & Bitrate engine',
+        text: 'Google STUN or short-lived Metered TURN connects peers; bitrate and 5s/45s watchdog adapt to network state.',
+      },
+      {
+        step: 5,
+        title: 'DTLS-SRTP P2P mesh',
+        component: 'Direct Peer Mesh (Up to 4)',
+        text: 'Encrypted audio and video flow directly between peers without touching the server.',
       },
     ],
   },
@@ -845,7 +1187,7 @@ export default function EngineeringNotes() {
               ref={tabListRef}
               role="tablist"
               aria-label="Engineering notes project selection"
-              className="inline-flex p-1 rounded-full bg-surface-2 border border-border gap-1"
+              className="inline-flex max-w-full overflow-x-auto no-scrollbar p-1 rounded-full bg-surface-2 border border-border gap-1"
             >
               {projectTabs.map((tab, idx) => {
                 const isActive = tab.slug === activeTabSlug;
@@ -859,7 +1201,7 @@ export default function EngineeringNotes() {
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => handleTabClick(tab.slug)}
                     onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                    className={`min-h-[44px] inline-flex items-center justify-center px-5 py-2 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer focus-visible:outline-accent ${
+                    className={`min-h-[44px] inline-flex items-center justify-center px-3.5 sm:px-5 py-2 rounded-full font-mono text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer focus-visible:outline-accent ${
                       isActive
                         ? 'bg-accent text-on-accent shadow-sm'
                         : 'text-muted hover:text-text hover:bg-surface/50'
@@ -906,6 +1248,8 @@ export default function EngineeringNotes() {
               {/* Horizontally scrollable diagram with activeStep highlighting */}
               {activeTab.slug === 'tradexpert' ? (
                 <TradeXpertDiagram activeStep={activeFlowStep} />
+              ) : activeTab.slug === 'livelink' ? (
+                <LiveLinkDiagram activeStep={activeFlowStep} />
               ) : (
                 <StayHubDiagram activeStep={activeFlowStep} />
               )}

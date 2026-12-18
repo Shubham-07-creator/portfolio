@@ -5,6 +5,7 @@ import {
   SiExpress,
   SiMongodb,
   SiSocketdotio,
+  SiWebrtc,
   SiJavascript,
   SiTailwindcss,
   SiGit,
@@ -29,6 +30,8 @@ export default function TechMarquee() {
         return <SiMongodb className="w-4 h-4 text-muted group-hover:text-[#47A248] transition-colors" aria-hidden="true" />;
       case 'SiSocketdotio':
         return <SiSocketdotio className="w-4 h-4 text-muted group-hover:text-text transition-colors" aria-hidden="true" />;
+      case 'SiWebrtc':
+        return <SiWebrtc className="w-4 h-4 text-muted group-hover:text-text transition-colors" aria-hidden="true" />;
       case 'FaJava':
         return <FaJava className="w-4 h-4 text-muted group-hover:text-[#ED8B00] transition-colors" aria-hidden="true" />;
       case 'SiJavascript':

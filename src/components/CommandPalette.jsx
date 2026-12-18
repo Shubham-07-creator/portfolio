@@ -24,6 +24,7 @@ export default function CommandPalette({ isOpen, setIsOpen, theme, toggleTheme, 
   const inputRef = useRef(null);
 
   const tradexpert = projects.find((p) => p.slug === 'tradexpert');
+  const livelink = projects.find((p) => p.slug === 'livelink');
   const stayhub = projects.find((p) => p.slug === 'stayhub');
 
   const copyEmail = () => {
@@ -118,6 +119,17 @@ export default function CommandPalette({ isOpen, setIsOpen, theme, toggleTheme, 
       perform: () => {
         setIsOpen(false);
         window.open(tradexpert?.links?.live || 'https://tradexpert-vq6s.onrender.com', '_blank');
+      },
+    },
+    {
+      id: 'livelink',
+      label: 'Launch LiveLink Demo',
+      shortcut: 'LIVE',
+      category: 'Featured Project',
+      icon: <ExternalLink className="w-4 h-4 text-muted" strokeWidth={1.5} />,
+      perform: () => {
+        setIsOpen(false);
+        window.open(livelink?.links?.live || 'https://livelink-svqx.onrender.com', '_blank');
       },
     },
     {

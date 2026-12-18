@@ -7,6 +7,12 @@ import { portfolioData } from '../data/portfolio';
 export default function Education() {
   const { education } = portfolioData;
   const { bca, classXII, classX, certification } = education;
+  const certifications =
+    education.certifications && education.certifications.length > 0
+      ? education.certifications
+      : certification
+      ? [certification]
+      : [];
 
   return (
     <section id="education" className="py-16 md:py-24 bg-surface/30 border-y border-border">
@@ -52,9 +58,16 @@ export default function Education() {
                 </div>
               </div>
 
-              <p className="text-sm text-body font-medium mb-5">
-                {bca.institution}
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <p className="text-sm text-body font-medium">
+                  {bca.institution}
+                </p>
+                {bca.cgpa && (
+                  <span className="px-2.5 py-1 rounded-md bg-surface-2 border border-border text-xs font-mono font-semibold text-accent">
+                    {bca.cgpa}
+                  </span>
+                )}
+              </div>
 
               <div>
                 <span className="text-sm font-mono text-text block mb-2 font-semibold">
@@ -93,62 +106,69 @@ export default function Education() {
             </motion.div>
           </div>
 
-          {/* Right Column (5 cols): Certification Card */}
-          <div className="lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.15 }}
-              className="p-5 sm:p-8 rounded-[20px] editorial-card flex flex-col justify-between relative group"
-            >
-              {/* Architectural registration marks */}
-              <span className="absolute top-2.5 right-2.5 font-mono text-[10px] text-border/60 group-hover:text-accent/60 select-none pointer-events-none transition-colors" aria-hidden="true">+</span>
-              <span className="absolute bottom-2.5 right-2.5 font-mono text-[10px] text-border/60 group-hover:text-accent/60 select-none pointer-events-none transition-colors" aria-hidden="true">+</span>
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-border">
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-lg bg-surface-2 border border-border">
-                      <Award className="w-5 h-5 text-muted" strokeWidth={1.5} />
+          {/* Right Column (5 cols): Certification Cards */}
+          <div className="lg:col-span-5 space-y-5">
+            {certifications.map((cert, cIdx) => (
+              <motion.div
+                key={cert.title}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.15 + cIdx * 0.08 }}
+                className="p-5 sm:p-7 rounded-[20px] editorial-card flex flex-col justify-between relative group"
+              >
+                {/* Architectural registration marks */}
+                <span className="absolute top-2.5 right-2.5 font-mono text-[10px] text-border/60 group-hover:text-accent/60 select-none pointer-events-none transition-colors" aria-hidden="true">+</span>
+                <span className="absolute bottom-2.5 right-2.5 font-mono text-[10px] text-border/60 group-hover:text-accent/60 select-none pointer-events-none transition-colors" aria-hidden="true">+</span>
+                <div>
+                  <div className={`flex items-center justify-between gap-2 ${cert.issuer || cert.description ? 'mb-4 pb-3 border-b border-border' : ''}`}>
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 rounded-lg bg-surface-2 border border-border">
+                        <Award className="w-5 h-5 text-muted" strokeWidth={1.5} />
+                      </div>
+                      <div>
+                        <span className="text-[11px] font-mono text-muted font-semibold uppercase tracking-wider block">
+                          Professional Certification
+                        </span>
+                        <h3 className="text-lg font-bold font-heading text-text">
+                          {cert.title}
+                        </h3>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-[11px] font-mono text-muted font-semibold uppercase tracking-wider block">
-                        Professional Certification
-                      </span>
-                      <h3 className="text-lg font-bold font-heading text-text">
-                        {certification.title}
-                      </h3>
-                    </div>
+
+                    <span className="text-sm font-mono text-muted shrink-0">
+                      {cert.year}
+                    </span>
                   </div>
 
-                  <span className="text-sm font-mono text-muted">
-                    {certification.year}
-                  </span>
+                  {cert.issuer && (
+                    <div className="text-sm font-mono text-muted mb-3 font-semibold">
+                      Issued by {cert.issuer}
+                    </div>
+                  )}
+
+                  {cert.description && (
+                    <p className="text-sm text-body leading-relaxed mb-5">
+                      {cert.description}
+                    </p>
+                  )}
                 </div>
 
-                <div className="text-sm font-mono text-muted mb-3 font-semibold">
-                  Issued by {certification.issuer}
-                </div>
-
-                <p className="text-sm text-body leading-relaxed mb-6">
-                  {certification.description}
-                </p>
-              </div>
-
-              {certification.credentialUrl && (
-                <div className="pt-4 border-t border-border">
-                  <a
-                    href={certification.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-mono font-medium text-accent hover:text-accent-hover underline underline-offset-[3px] transition-colors"
-                  >
-                    <span>View Credential</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-muted" strokeWidth={1.5} />
-                  </a>
-                </div>
-              )}
-            </motion.div>
+                {cert.credentialUrl && (
+                  <div className="pt-4 border-t border-border">
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-mono font-medium text-accent hover:text-accent-hover underline underline-offset-[3px] transition-colors"
+                    >
+                      <span>View Credential</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-muted" strokeWidth={1.5} />
+                    </a>
+                  </div>
+                )}
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

@@ -134,21 +134,28 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
                   <div className="p-3.5 rounded-xl bg-surface border border-border flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} />
                     <p className="text-xs sm:text-sm text-text leading-relaxed">
-                      <strong className="text-text font-semibold">TradeXpert (Live NSE Feed &amp; Order Engine):</strong> Live NSE quotes for 100 stocks plus NIFTY 50 and SENSEX via Yahoo Finance, Socket.IO streaming, hybrid engine (real quotes 9:15 AM to 3:30 PM IST, mean-reverting simulator when closed), and an order engine with Market, Limit (margin locking) and GTT orders.
+                      <strong className="text-text font-semibold">TradeXpert (Live NSE Feed &amp; Order Engine):</strong> Live NSE quotes for 100 stocks plus NIFTY 50 and SENSEX via Yahoo Finance, Socket.IO streaming, hybrid engine (real quotes 9:15 AM to 3:30 PM IST, mean-reverting simulator when closed), and Market, Limit (margin locking) and GTT orders.
                     </p>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-surface border border-border flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} />
                     <p className="text-xs sm:text-sm text-text leading-relaxed">
-                      <strong className="text-text font-semibold">StayHub (Payments &amp; Booking Integrity):</strong> Test-mode Razorpay payments with SHA256 HMAC verification, dynamic GST billing (12%/18%) with 5% platform fee, date-overlap double-booking prevention, and serialized invoice generation.
+                      <strong className="text-text font-semibold">LiveLink (WebRTC Video Conferencing):</strong> Peer-to-peer mesh calls (up to 4 peers) with DTLS-SRTP encryption, Socket.IO signaling, WebRTC Perfect Negotiation, ICE candidate queueing, reconnection watchdog, STUN/TURN fallback, adaptive bitrate scaling, and Google ID token auth.
                     </p>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-surface border border-border flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} />
                     <p className="text-xs sm:text-sm text-text leading-relaxed">
-                      <strong className="text-text font-semibold">Security &amp; Data Controls:</strong> JWT authentication (7-day expiry), bcrypt (10 salt rounds), Helmet headers, rate limiting on auth (10 requests per 15 minutes), and user-scoped queries against IDOR.
+                      <strong className="text-text font-semibold">StayHub (Payments &amp; Booking Integrity):</strong> Test-mode Razorpay payments with SHA256 HMAC verification, GST billing (12%/18%) with 5% platform fee, date-overlap double-booking prevention, and serialized invoice generation.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-surface border border-border flex items-start gap-3">
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} />
+                    <p className="text-xs sm:text-sm text-text leading-relaxed">
+                      <strong className="text-text font-semibold">Security &amp; Data Controls:</strong> JWT authentication, OAuth 2.0, httpOnly refresh-token rotation, bcrypt, rate limiting, Zod/Joi validation, RBAC, and user-scoped queries against IDOR.
                     </p>
                   </div>
                 </div>
@@ -169,9 +176,11 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
                             <h5 className="font-serif text-base font-normal text-text">
                               {proj.title}
                             </h5>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-surface-2 border border-border text-muted">
-                              {proj.badge}
-                            </span>
+                            {(proj.soloBadge || proj.badge) && (
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-surface-2 border border-border text-muted">
+                                {proj.soloBadge || proj.badge}
+                              </span>
+                            )}
                           </div>
                           <p className="text-xs text-muted mt-1 leading-relaxed">
                             {proj.oneLiner}
@@ -180,24 +189,28 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
                       </div>
 
                       <div className="flex items-center gap-2 mt-2 pt-2.5 border-t border-border/60">
-                        <a
-                          href={proj.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-accent text-on-accent text-xs font-mono font-semibold transition-transform hover:scale-[1.02]"
-                        >
-                          <span>Live App</span>
-                          <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
-                        </a>
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-2 border border-border text-text text-xs font-mono hover:border-accent transition-colors"
-                        >
-                          <SiGithub className="w-3 h-3" />
-                          <span>Code</span>
-                        </a>
+                        {(proj.links?.live || proj.liveUrl) && (
+                          <a
+                            href={proj.links?.live || proj.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-accent text-on-accent text-xs font-mono font-semibold transition-transform hover:scale-[1.02]"
+                          >
+                            <span>Live App</span>
+                            <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
+                          </a>
+                        )}
+                        {(proj.links?.github || proj.githubUrl) && (
+                          <a
+                            href={proj.links?.github || proj.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-2 border border-border text-text text-xs font-mono hover:border-accent transition-colors"
+                          >
+                            <SiGithub className="w-3 h-3" />
+                            <span>Code</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   ))}

@@ -9,21 +9,21 @@ export const portfolioData = {
     name: "Shubham Kumar",
     location: "Muzaffarpur, Bihar, India",
     role: "Full Stack Developer · MERN + Java",
-    lede: "I build real-time, data-driven web apps with the MERN stack, and I'm building strong foundations in Java and DSA.",
+    lede: "I build real-time, data-driven web apps with the MERN stack and WebRTC, with strong foundations in Core Java and DSA.",
     status: "Open to SDE Intern / Full Stack Developer roles",
     email: "shubhamkumar979883@gmail.com",
     github: "https://github.com/Shubham-07-creator",
     linkedinUrl: "https://www.linkedin.com/in/shubhamkumardev",
     linkedin: "https://www.linkedin.com/in/shubhamkumardev",
     leetcodeUrl: "", // hidden when empty; when set, shows link in contact, footer, command palette, and card in about
-    resumeUrl: "", // hidden when empty; set to `${import.meta.env.BASE_URL}Shubham_Kumar_Resume.pdf` to enable
+    resumeUrl: `${import.meta.env.BASE_URL}Shubham_Kumar_Resume.pdf`,
     profileImage: "", // set to "/profile.webp" when adding image; otherwise shows SK monogram
     phone: "",
     showPhone: false, // phone stays empty and is never rendered
     codeCard: {
       role: "Full Stack Developer",
       stack: ["React", "Node.js", "Express", "MongoDB"],
-      also: ["Java", "DSA"],
+      also: ["Java", "WebRTC"],
       status: "open to internships",
     },
   },
@@ -34,6 +34,7 @@ export const portfolioData = {
     { name: "Express", icon: "SiExpress" },
     { name: "MongoDB", icon: "SiMongodb" },
     { name: "Socket.IO", icon: "SiSocketdotio" },
+    { name: "WebRTC", icon: "SiWebrtc" },
     { name: "Java", icon: "FaJava" },
     { name: "JavaScript", icon: "SiJavascript" },
     { name: "Tailwind CSS", icon: "SiTailwindcss" },
@@ -44,10 +45,10 @@ export const portfolioData = {
     {
       slug: "tradexpert",
       title: "TradeXpert",
-      subtitle: "Real-time paper trading platform",
+      subtitle: "Paper trading platform",
       soloBadge: "Solo project",
       oneLiner:
-        "Zerodha-inspired paper trading platform with live NSE quotes, an order engine and an admin command center.",
+        "Full-stack paper trading platform streaming live NSE quotes with an order matching engine and role-based admin controls.",
       metrics: [
         { value: "100", label: "NSE stocks tracked", countUp: true },
         { value: "2.5s", label: "live tick cycle", countUp: false },
@@ -61,11 +62,11 @@ export const portfolioData = {
         },
         {
           icon: "Zap",
-          text: "Market, Limit and GTT (stop-loss and target) orders with margin locking, auto-execution and refund on cancel.",
+          text: "Market, Limit and GTT (stop-loss and target) orders with margin locking, auto-execution and refund on cancellation.",
         },
         {
           icon: "Shield",
-          text: "JWT, bcrypt, Helmet, rate limiting and role-based admin access, with user-scoped queries against IDOR.",
+          text: "JWT, bcrypt, rate limiting and role-based access control (RBAC); prevented IDOR with per-user query scoping.",
         },
         {
           icon: "LineChart",
@@ -122,12 +123,70 @@ export const portfolioData = {
       futureWork: [],
     },
     {
-      slug: "stayhub",
-      title: "StayHub",
-      subtitle: "Vacation rental booking platform",
+      slug: "livelink",
+      title: "LiveLink",
+      subtitle: "Video conferencing platform",
       soloBadge: "Solo project",
       oneLiner:
-        "Airbnb-style booking platform with maps, GST billing, Razorpay payments (test mode) and dual authentication.",
+        "Peer-to-peer WebRTC video conferencing app (up to 4 users) with Socket.IO signaling, Perfect Negotiation and STUN/TURN fallback.",
+      metrics: [
+        { value: "4", label: "peers per WebRTC mesh", countUp: true },
+        { value: "1,000", label: "concurrent sockets load test", countUp: false },
+        { value: "DTLS-SRTP", label: "encrypted P2P media", countUp: false },
+        { value: "0%", label: "local load-test errors", countUp: false },
+      ],
+      features: [
+        {
+          icon: "Video",
+          text: "Peer-to-peer video conferencing (up to 4 users) using a WebRTC mesh and a Socket.IO signaling server; media is DTLS-SRTP encrypted and never touches the server.",
+        },
+        {
+          icon: "Wifi",
+          text: "WebRTC Perfect Negotiation, ICE candidate queueing, a reconnection watchdog and STUN/TURN fallback.",
+        },
+        {
+          icon: "Activity",
+          text: "Adaptive bitrate scaling across peer counts and network conditions, paired with server-validated host controls.",
+        },
+        {
+          icon: "Shield",
+          text: "Google ID token verification, httpOnly refresh-token rotation, rate limiting and Zod validation; load-tested signaling locally to 1,000 concurrent sockets with 0% errors.",
+        },
+      ],
+      moreDetails: [
+        "Table-based adaptive bitrate scaling (from 720p at 1.5 Mbps down to 360p at 450 kbps) with high-priority audio.",
+        "Server-validated host controls: mute participants, lock room, admit or deny waiting room requests, spotlight, and end call.",
+        "Short-lived Metered TURN credentials served from the backend alongside Google STUN servers.",
+        "Private 1-on-1 rooms (p-xxxx-xxxx-xxxx) auto-lock once the second participant joins.",
+      ],
+      chips: ["React.js", "Node.js", "Express.js", "MongoDB", "WebRTC", "Socket.IO", "Zod"],
+      links: {
+        live: "https://livelink-svqx.onrender.com",
+        github: "https://github.com/Shubham-07-creator/LiveLink",
+        extra: null,
+      },
+      coldStartHint: "Hosted on a free tier. The first load may take about 30 seconds.",
+      image: "", // Uncomment when real screenshots are ready
+      gallery: [
+        /*
+        {
+          src: `${import.meta.env.BASE_URL}projects/livelink.webp`,
+          alt: "LiveLink WebRTC video conferencing room view",
+          label: "Call Room",
+        },
+        */
+      ],
+      demoVideoUrl: "",
+      caseStudy: null,
+      futureWork: [],
+    },
+    {
+      slug: "stayhub",
+      title: "StayHub",
+      subtitle: "Vacation rental platform",
+      soloBadge: "Solo project",
+      oneLiner:
+        "Airbnb-style booking platform with listing CRUD, Mapbox geocoding, GST billing, Razorpay payments (test mode) and Passport.js auth.",
       metrics: [
         { value: "10", label: "listing categories", countUp: true },
         { value: "12% / 18%", label: "GST slabs", countUp: false },
@@ -190,45 +249,6 @@ export const portfolioData = {
       caseStudy: null,
       futureWork: [],
     },
-    /*
-    // Template for Third Project (renders automatically when uncommented and filled):
-    {
-      slug: "project-three",
-      title: "Project Three Title",
-      subtitle: "Full Stack Web Application",
-      soloBadge: "Solo project",
-      oneLiner: "One line description of the project architecture and purpose.",
-      metrics: [
-        { value: "100", label: "Active users", countUp: true },
-        { value: "99.9%", label: "Uptime", countUp: false },
-      ],
-      features: [
-        { icon: "Layers", text: "Feature item one description." },
-        { icon: "Zap", text: "Feature item two description." },
-        { icon: "Shield", text: "Feature item three description." },
-        { icon: "Database", text: "Feature item four description." },
-      ],
-      moreDetails: [],
-      chips: ["React.js", "Node.js", "Express.js", "MongoDB"],
-      links: {
-        live: "https://example.com",
-        github: "https://github.com/Shubham-07-creator/project-three",
-        extra: null,
-      },
-      coldStartHint: "",
-      image: "",
-      gallery: [
-        {
-          src: `${import.meta.env.BASE_URL}projects/project-three-1.webp`,
-          alt: "Project Three main view",
-          label: "Overview",
-        },
-      ],
-      demoVideoUrl: "",
-      caseStudy: null,
-      futureWork: [],
-    },
-    */
   ],
 
   engineering: {
@@ -288,6 +308,59 @@ export const portfolioData = {
         learnings: [],
         futureWork: [],
         sourceUrl: "https://github.com/Shubham-07-creator/TradeXpert",
+      },
+      {
+        slug: "livelink",
+        title: "LiveLink",
+        diagram: "livelink",
+        flow: [
+          {
+            step: 1,
+            title: "Authenticate",
+            text: "Client signs in via verified Google ID token and httpOnly refresh-token cookies.",
+          },
+          {
+            step: 2,
+            title: "Signal",
+            text: "Socket.IO signaling server validates room membership and relays SDP/ICE messages.",
+          },
+          {
+            step: 3,
+            title: "Negotiate",
+            text: "Peers run WebRTC Perfect Negotiation and flush queued ICE candidates over STUN/TURN.",
+          },
+          {
+            step: 4,
+            title: "Stream P2P",
+            text: "Audio and video flow directly between up to 4 peers using DTLS-SRTP encryption.",
+          },
+        ],
+        decisions: [
+          {
+            title: "Peer-to-peer WebRTC mesh",
+            text: "Up to 4 participants exchange DTLS-SRTP encrypted audio and video directly between browsers. The Node.js and Socket.IO server handles only signaling, room state and chat, so media never touches the server.",
+          },
+          {
+            title: "Perfect Negotiation and ICE queueing",
+            text: "Uses deterministic polite and impolite peer roles with glare rollback alongside queued ICE candidate buffering until remote SDP descriptions settle.",
+          },
+          {
+            title: "Reconnection watchdog and STUN/TURN",
+            text: "Waits 5 seconds on disconnect to call restartIce(), rebuilds failed peer connections within a 45-second watchdog, and falls back from Google STUN to short-lived Metered TURN credentials when needed.",
+          },
+          {
+            title: "Adaptive bitrate and host controls",
+            text: "Adjusts resolution and bitrate by peer count and network quality while keeping audio high priority. Host actions (mute, kick, waiting room admit/deny, lock room) are validated on the server.",
+          },
+          {
+            title: "Auth hardening and signaling load test",
+            text: "Verifies Google ID tokens on the backend, rotates httpOnly refresh tokens with MongoDB tokenVersion revocation, applies Zod validation and rate limiting, and tested locally to 1,000 concurrent sockets with 0% errors.",
+          },
+        ],
+        challenges: [],
+        learnings: [],
+        futureWork: [],
+        sourceUrl: "https://github.com/Shubham-07-creator/LiveLink",
       },
       {
         slug: "stayhub",
@@ -353,9 +426,9 @@ export const portfolioData = {
   },
 
   about: {
-    p1: "I am a Full Stack Developer pursuing a Bachelor of Computer Applications (2024-2027) at Mangalayatan University. I work across the MERN stack and Core Java, building responsive interfaces, secure REST APIs and scalable data models.",
-    p2: "I have built and deployed full-stack applications, including a real-time paper trading platform with live NSE data and an order-matching engine, and a vacation rental booking platform with payments. Every project is live, with an emphasis on clean architecture and security.",
-    p3: "I am seeking an SDE internship or full stack developer role where I can contribute to production software and grow alongside an experienced engineering team.",
+    p1: "I am a Full Stack Developer pursuing a Bachelor of Computer Applications (2024–2027, CGPA 7.56/10 till 4th Semester) at Mangalayatan University. I work across the MERN stack, real-time WebRTC and Socket.IO systems, and Core Java.",
+    p2: "I have built and deployed 3 live apps: TradeXpert (a real-time paper trading platform with an order matching engine), LiveLink (a peer-to-peer WebRTC video conferencing platform), and StayHub (a vacation rental booking platform with Razorpay payments).",
+    p3: "I am seeking an SDE Intern or Full Stack Developer role where I can contribute to production software and grow alongside an experienced engineering team.",
     cards: [
       {
         title: "Full stack development",
@@ -367,17 +440,17 @@ export const portfolioData = {
       },
       {
         title: "Real-time systems",
-        text: "Socket.IO market feeds and an order engine that reacts to every tick.",
+        text: "Socket.IO market feeds, WebRTC P2P video mesh, and tick-driven order execution.",
       },
       {
         title: "Security",
-        text: "JWT authentication, bcrypt hashing, Helmet, rate limiting and IDOR protection.",
+        text: "JWT, OAuth 2.0, bcrypt, rate limiting, Zod/Joi validation and IDOR protection.",
       },
     ],
     currentlyLearning: ["Core Java", "OOP", "DSA"],
     facts: [
       "Muzaffarpur, Bihar",
-      "BCA 2024-2027",
+      "BCA 2024–2027 · CGPA 7.56/10",
       "Web Development Intern at Oasis Infobyte",
     ],
   },
@@ -404,9 +477,13 @@ export const portfolioData = {
         "Node.js",
         "Express.js",
         "REST APIs",
-        "Middleware",
         "JWT Authentication",
+        "OAuth 2.0",
       ],
+    },
+    {
+      category: "Real-Time",
+      skills: ["WebRTC", "Socket.IO", "WebSockets"],
     },
     {
       category: "Databases",
@@ -414,7 +491,7 @@ export const portfolioData = {
     },
     {
       category: "Tools",
-      skills: ["Git", "GitHub", "VS Code", "Postman"],
+      skills: ["Git", "GitHub", "Postman", "VS Code", "Render"],
     },
     {
       category: "Core CS",
@@ -446,6 +523,7 @@ export const portfolioData = {
       degree: "Bachelor of Computer Applications (BCA)",
       institution: "Mangalayatan University, Aligarh, U.P.",
       period: "Aug 2024 to May 2027",
+      cgpa: "CGPA: 7.56/10 (till 4th Semester)",
       coursework: [
         "Data Structures",
         "DBMS",
@@ -460,12 +538,30 @@ export const portfolioData = {
     classX: {
       text: "Class X, Ambika Bhawani Public School, Muzaffarpur, Bihar (CBSE), 2022",
     },
+    certifications: [
+      {
+        title: "Java and Data Structures & Algorithms",
+        issuer: "",
+        year: "Nov 2026",
+        description: "",
+        credentialUrl: "",
+      },
+      {
+        title: "MERN Stack Web Development",
+        issuer: "Apna College",
+        year: "Mar 2026",
+        description:
+          "Built full-stack apps with React, Node.js, Express and MongoDB, with REST APIs, database integration, authentication, responsive UI with Tailwind CSS and Bootstrap, and Git/GitHub workflows.",
+        credentialUrl:
+          "https://drive.google.com/file/d/1RSXGnlK23F9XkDn2nIySFvhUrPXO0x5R/view?usp=drivesdk",
+      },
+    ],
     certification: {
       title: "MERN Stack Web Development",
       issuer: "Apna College",
-      year: "2026",
+      year: "Mar 2026",
       description:
-        "Built full-stack applications with React.js, Node.js, Express.js and MongoDB, covering REST API design, CRUD operations and database integration.",
+        "Built full-stack apps with React, Node.js, Express and MongoDB, with REST APIs, database integration, authentication, responsive UI with Tailwind CSS and Bootstrap, and Git/GitHub workflows.",
       credentialUrl:
         "https://drive.google.com/file/d/1RSXGnlK23F9XkDn2nIySFvhUrPXO0x5R/view?usp=drivesdk",
     },
@@ -473,6 +569,6 @@ export const portfolioData = {
 
   contact: {
     heading: "Let's build something together",
-    line: "I'm open to SDE internships and full stack roles. Email is the fastest way to reach me.",
+    line: "I'm open to SDE Intern and Full Stack Developer roles. Email is the fastest way to reach me.",
   },
 };

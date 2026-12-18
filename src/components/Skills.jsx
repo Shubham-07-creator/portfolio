@@ -12,6 +12,9 @@ import {
   Terminal,
   Boxes,
   Network,
+  Radio,
+  Wifi,
+  KeyRound,
 } from 'lucide-react';
 import {
   SiJavascript,
@@ -24,12 +27,15 @@ import {
   SiNodedotjs,
   SiExpress,
   SiJsonwebtokens,
+  SiSocketdotio,
+  SiWebrtc,
   SiMongodb,
   SiMysql,
   SiGit,
   SiGithub,
   SiVscodium,
   SiPostman,
+  SiRender,
 } from 'react-icons/si';
 import { FaJava } from 'react-icons/fa';
 import SectionHeading from './SectionHeading';
@@ -39,10 +45,11 @@ export default function Skills() {
   const { skills } = portfolioData;
 
   const skillContext = {
-    'Socket.IO': 'TradeXpert',
+    'Socket.IO': 'TradeXpert · LiveLink',
+    'WebRTC': 'LiveLink',
+    'OAuth 2.0': 'LiveLink · StayHub',
+    'JWT Authentication': 'TradeXpert · LiveLink',
     'Razorpay': 'StayHub',
-    'JWT Authentication': 'TradeXpert',
-    'JWT (JSON Web Tokens)': 'TradeXpert',
     'Bootstrap': 'StayHub',
   };
 
@@ -50,6 +57,7 @@ export default function Skills() {
     Languages: <Code2 className="w-5 h-5 text-muted" strokeWidth={1.5} />,
     Frontend: <Layout className="w-5 h-5 text-muted" strokeWidth={1.5} />,
     Backend: <Server className="w-5 h-5 text-muted" strokeWidth={1.5} />,
+    'Real-Time': <Radio className="w-5 h-5 text-muted" strokeWidth={1.5} />,
     Databases: <Database className="w-5 h-5 text-muted" strokeWidth={1.5} />,
     Tools: <Wrench className="w-5 h-5 text-muted" strokeWidth={1.5} />,
     'Core CS': <BookMarked className="w-5 h-5 text-muted" strokeWidth={1.5} />,
@@ -90,6 +98,16 @@ export default function Skills() {
         return <Layers className="w-4 h-4 text-muted" strokeWidth={1.5} aria-hidden="true" />;
       case 'JWT Authentication':
         return <SiJsonwebtokens className="w-4 h-4 text-muted" aria-hidden="true" />;
+      case 'OAuth 2.0':
+        return <KeyRound className="w-4 h-4 text-muted" strokeWidth={1.5} aria-hidden="true" />;
+
+      // Real-Time
+      case 'WebRTC':
+        return <SiWebrtc className="w-4 h-4 text-text" aria-hidden="true" />;
+      case 'Socket.IO':
+        return <SiSocketdotio className="w-4 h-4 text-text" aria-hidden="true" />;
+      case 'WebSockets':
+        return <Wifi className="w-4 h-4 text-muted" strokeWidth={1.5} aria-hidden="true" />;
 
       // Databases
       case 'MongoDB':
@@ -106,6 +124,8 @@ export default function Skills() {
         return <SiVscodium className="w-4 h-4 text-[#007ACC]" aria-hidden="true" />;
       case 'Postman':
         return <SiPostman className="w-4 h-4 text-[#FF6C37]" aria-hidden="true" />;
+      case 'Render':
+        return <SiRender className="w-4 h-4 text-text" aria-hidden="true" />;
 
       // Core CS
       case 'Data Structures':
@@ -142,7 +162,11 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="p-5 sm:p-6 rounded-[20px] editorial-card flex flex-col justify-between relative group"
+              className={`p-5 sm:p-6 rounded-[20px] editorial-card flex flex-col justify-between relative group ${
+                idx === skills.length - 1 && skills.length % 3 === 1
+                  ? 'md:col-span-2 lg:col-span-3'
+                  : ''
+              }`}
             >
               {/* Architectural registration marks */}
               <span className="absolute top-2.5 right-2.5 font-mono text-[10px] text-border/60 group-hover:text-accent/60 select-none pointer-events-none transition-colors" aria-hidden="true">+</span>

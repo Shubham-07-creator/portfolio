@@ -8,6 +8,9 @@ import {
   Zap,
   Shield,
   LineChart,
+  Video,
+  Wifi,
+  Activity,
   MapPin,
   CreditCard,
   CalendarCheck,
@@ -159,6 +162,12 @@ export default function ProjectCard({ project, index }) {
         return <Shield className="w-4 h-4 text-muted shrink-0" strokeWidth={1.5} />;
       case 'LineChart':
         return <LineChart className="w-4 h-4 text-muted shrink-0" strokeWidth={1.5} />;
+      case 'Video':
+        return <Video className="w-4 h-4 text-muted shrink-0" strokeWidth={1.5} />;
+      case 'Wifi':
+        return <Wifi className="w-4 h-4 text-muted shrink-0" strokeWidth={1.5} />;
+      case 'Activity':
+        return <Activity className="w-4 h-4 text-muted shrink-0" strokeWidth={1.5} />;
       case 'MapPin':
         return <MapPin className="w-4 h-4 text-muted shrink-0" strokeWidth={1.5} />;
       case 'CreditCard':
@@ -231,6 +240,8 @@ export default function ProjectCard({ project, index }) {
 
   const dataFlowSteps = project.slug === 'tradexpert'
     ? ['NSE Feed', 'Socket.IO 2.5s Engine', 'Margin Lock & Match', 'Client Terminal']
+    : project.slug === 'livelink'
+    ? ['Google Auth + Zod', 'Socket.IO Signaling', 'WebRTC Negotiation', 'DTLS-SRTP Mesh']
     : project.slug === 'stayhub'
     ? ['Mapbox GeoJSON', 'Overlap Validation', 'Razorpay SHA256 HMAC', 'GST Invoice']
     : [];
